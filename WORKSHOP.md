@@ -72,7 +72,7 @@ Dag 1 er mest mulig hands-on.
 Bruk agenten til alt, og start en fersk økt per oppgave.
 Dag 2 starter med `/insights`, som leser øktene dine fra dag 1.
 
-I `PLAN.md` velger du én story, og den tar du med deg videre.
+I `AGENTS.md` velger du én story, og den tar du med deg videre.
 Ingen feiler workshopen fordi storyen ikke ble ferdig.
 Det som ikke gikk, er også læring.
 
@@ -101,27 +101,30 @@ Tolk, utforsk koden og gi agenten kontekst, gjerne sammen med andre.
 
 ### `AGENTS.md`
 
-**Mål:** en fersk agent vet hvordan repoet kjøres, testes og er bygd opp, uten at du må forklare det.
+**Mål:** du forstår storyen din og domenet rundt den, og en fersk agent klarer seg i repoet uten at du må forklare det.
+
+Tenk deg at det er første dag i et nytt oppdrag.
+Du kjenner ikke kodebasen, kanskje ikke domenet, og kanskje ikke verktøyet heller.
+`/init` skriver et utkast, og du er redaktøren.
+Agenten lærer deg domenet, og fila vokser mens du lærer.
 
 **Start**
 
-Start en fersk sesjon.
-Repoet har ingen `AGENTS.md` i rota ennå, bare en i `src/frontend` som lastes når agenten leser filer der.
-Spør hvordan appen kjøres og testes.
-Noter alt agenten bommer på eller må lete lenge etter.
+1. Start en fersk sesjon og kjør `/init`. Gi fila navnet `AGENTS.md` (`mv CLAUDE.md AGENTS.md`), og commit den urørt. Da viser `git diff` senere hva du har endret.
+2. Les hver linje og spør: trenger vi dette? Kutt det agenten finner selv, som mappestrukturen.
+3. Velg en story fra [docs/backlog.md](docs/backlog.md). Den tar du med deg resten av workshopen. La agenten lære deg domenet og vise hvor storyen treffer koden. Ikke bygg ennå, det gjør vi i `PLAN.md`.
+4. Legg inn det du måtte forklare agenten, og det den brukte lang tid på å finne. Start en fersk sesjon og spør om noe i storyen din. Klarer agenten seg?
 
 **Utforsk**
 
-- Kjør `/init` og les resultatet kritisk. Hva er nyttig, og hva er støy? Slett `CLAUDE.md` som `/init` lagde før du går videre, ellers leser ikke Claude Code `AGENTS.md`-en din.
-- Skriv din egen `AGENTS.md` for hånd, under omtrent 100 linjer. Det er vårt eget mål; Anthropic anbefaler under 200. Fjern det som ikke hjelper.
 - For hver linje: gjør agenten feil uten den? Hvis ikke, kutt den.
+- Hold fila under omtrent 100 linjer. Det er vårt eget mål; Anthropic anbefaler under 200.
+- Repoet har allerede en `AGENTS.md` i `src/frontend`, som lastes når agenten leser filer der. Det som står der, trenger ikke stå i rota.
 - Mye som bare gjelder én del av repoet, kan ligge i en egen `AGENTS.md` i den mappa. Claude Code, opencode og Copilot CLI laster den når de leser filer der. Codex og pi laster den bare hvis du starter agenten i mappa.
 - Pek til detaljer i stedet for å lime dem inn, for eksempel «Detaljer om migrasjoner: docs/migrations.md». En `@`-import lastes alltid, en vanlig sti leses bare ved behov.
-- Flytt det som gjelder alle prosjektene dine til din personlige instruksfil. Har du en fra før, gjør den bedre.
-- Kjør `/context` og `/memory` før og etter. Stemmer det med det du trodde?
-- Ny fersk sesjon, samme spørsmål. Sammenlign med starten.
 
 Claude Code leser `AGENTS.md` direkte fra versjon 2.1.281, så lenge det ikke finnes noen `CLAUDE.md` eller `CLAUDE.local.md` i prosjektet.
+Derfor gir du `/init`-fila nytt navn i stedet for å beholde den.
 Eldre versjoner trenger en `CLAUDE.md` med én linje: `@AGENTS.md`.
 
 Når konteksten er forgiftet, gjentar agenten feil du har rettet, følger noe du limte inn i stedet for kodebasen, eller glemmer krav fra tidlig i sesjonen.
@@ -132,54 +135,57 @@ Noter prompter du skriver flere ganger. Du trenger dem i `SKILL.md` i ettermidda
 
 Ferdig tidlig:
 
+- Hjelp sidemann, særlig den som er ny i verktøyet.
+- Kjør `/init` med Sonnet 5 i en fersk klone av templaten, så den ikke ser fila di. Sammenlign med det Opus 5.5 lagde.
+- Flytt det som gjelder alle prosjektene dine til din personlige instruksfil. Har du en fra før, gjør den bedre.
+- Sammenlign din `git diff` mot `/init`-commiten med naboens.
+- Kjør `/context` og `/memory` før og etter. Stemmer det med det du trodde?
 - Legg regler for én del av repoet i `.claude/rules/` med `paths:`.
 - Se hva auto memory har skrevet om deg.
-- Sammenlign din `AGENTS.md` med naboens.
 - Jobber du i store repoer hos kunde: les [Claude Code i store kodebaser](https://code.claude.com/docs/en/large-codebases).
 
-**Ferdig når:** `AGENTS.md` er committet, og agenten klarer seg selv.
+**Ferdig når:** `AGENTS.md` er committet, under omtrent 100 linjer, og du kan forklare storyen din.
 
 **Recap:**
 
-1. Hva fjernet du fordi det ikke hjalp?
-2. Hvordan skiller fila di seg fra `/init` og fra naboens?
-3. Hva hører hjemme i din personlige fil?
+1. Hva kuttet du fra `/init`, og hvorfor?
+2. Hva lærte agenten deg om domenet som du la inn i fila?
+3. Hva gjør du første dag i et nytt oppdrag hos kunden?
 
 ### `PLAN.md`
 
-**Mål:** du lar agenten utforske og planlegge før den bygger, og du vet hva grilling tilfører briefen din.
+**Mål:** du lar agenten utforske og planlegge før den bygger, du gir den et mål den kan sjekke selv, og du vet hva det gir at agenten intervjuer deg først.
 
 **Start**
 
-Velg en story fra [docs/backlog.md](docs/backlog.md). Den tar du med deg resten av workshopen.
-Skriv en brief på tre linjer: hva som skal være sant etterpå, hva som ikke skal røres (hvis du vet det, ellers finner du det ut underveis), og hvordan vi vet at det virker.
-Start en fersk sesjon og gå i plan mode: skriv `/plan` foran briefen, eller trykk `Shift+Tab` til statuslinja viser plan mode.
-Med Enterprise starter Claude Code i Manual, og da trykker du `Shift+Tab` to ganger. På Pro, Max og Team starter den i auto, og da trykker du tre ganger. Statuslinja viser hvor du er.
-Ikke godkjenn planen før du faktisk er enig i den.
+1. Skriv en brief for storyen du valgte i `AGENTS.md`: hva som skal være sant etterpå, hva som ikke skal røres (hvis du vet det, ellers finner du det ut underveis), og en sjekk agenten kan kjøre selv for å vite at det virker. Et verifiserbart mål er den viktigste linja i briefen.
+2. Start en fersk sesjon og be agenten intervjue deg om storyen før den planlegger. Gå så i plan mode: skriv `/plan` foran prompten, eller trykk `Shift+Tab` til statuslinja viser plan mode. Ikke godkjenn planen før du faktisk er enig i den.
+3. Bygg første skive, test først.
 
-Start så en ny fersk sesjon på samme story.
-La agenten grille deg før den planlegger, med `grill-me` fra [mattpocock/skills](https://github.com/mattpocock/skills) eller `brainstorming` fra [obra/superpowers](https://github.com/obra/superpowers).
-Legg de to planene side om side, velg den beste, og bygg videre på den.
+Hvor mye du briefer, er opp til deg. Det kommer til å variere, og det er noe av det vi snakker om i recap.
 
 **Utforsk**
 
 - La agenten utforske koden før den planlegger. Hva fant den som du ikke visste?
-- Kjør `/context` etter utforskningen. Hvor mye kostet det å lese seg opp?
 - Hva måtte du forklare agenten som den burde visst om repoet? Legg det inn i `AGENTS.md`.
 - Agenten skal bevise at det virker. Test først, rød før grønn, og agenten endrer ikke testen for å bestå. Bevis mot kjørende system, med Playwright eller kall mot API-et. Grønne tester er ikke nok.
+- Vil du ha mer struktur på intervjuet, finnes det ferdige skills, for eksempel `grill-me` fra [mattpocock/skills](https://github.com/mattpocock/skills) og `brainstorming` fra [obra/superpowers](https://github.com/obra/superpowers).
 
 Ferdig tidlig:
 
+- Hjelp sidemann.
+- Kjør samme brief rett i plan mode uten intervju, i en ny fersk sesjon. Legg planene side om side. Hva ble annerledes?
 - Kjør samme brief uten plan mode i en ny sesjon. Hva ble annerledes?
 - Ta neste steg i manual-modus og i auto-modus. Hvor mange ganger måtte du svare?
+- Kjør `/context` etter utforskningen. Hvor mye kostet det å lese seg opp?
 
-**Ferdig når:** planene er sammenlignet, den beste er valgt, og første skive bygger.
+**Ferdig når:** første skive bygger, og du vet hva intervjuet tilførte briefen.
 
 **Recap:**
 
 1. Hva gjorde agenten som du ikke forutså?
 2. Hva måtte du forklare som agenten burde visst?
-3. Hva fant grillingen som briefen din manglet?
+3. Hva fant intervjuet som briefen din manglet?
 
 ### `SKILL.md`
 
@@ -187,7 +193,7 @@ Ferdig tidlig:
 
 **Start**
 
-Gjør flyten fra `PLAN.md` til en skill: grilling, plan mode og bevis.
+Gjør flyten fra `PLAN.md` til en skill: intervju, plan mode og bevis.
 Eller plukk én prompt du har skrevet flere ganger i dag.
 En skill er egentlig bare en prompt med et navn og en beskrivelse.
 
