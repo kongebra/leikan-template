@@ -1,8 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
-
-// API-basis-URL — hentes fra miljøvariabel eller faller tilbake til localhost
-const API_BASE = process.env.API_BASE_URL ?? "http://localhost:5000";
+import { apiFetch } from "@/lib/api";
 
 // Oppdaterer poengregler for en turnering via PUT /api/v1/tournaments/:id/point-rules
 export async function updatePointRulesAction(
@@ -25,16 +23,12 @@ export async function updatePointRulesAction(
     spectator: Number(formData.get("spectator")),
   };
 
-  const res = await fetch(
-    `${API_BASE}/api/v1/tournaments/${tournamentId}/point-rules`,
-    {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    }
-  );
+  await apiFetch(`/api/v1/tournaments/${tournamentId}/point-rules`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
 
-  if (!res.ok) throw new Error("Kunne ikke oppdatere poengregler");
   revalidatePath(`/admin/tournaments/${tournamentSlug}`);
 }
 
@@ -52,12 +46,11 @@ export async function createGameAction(
       formData.get("isOrganizersParticipating") === "on",
   };
 
-  const res = await fetch(`${API_BASE}/api/v1/games`, {
+  await apiFetch(`/api/v1/games`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
 
-  if (!res.ok) throw new Error("Kunne ikke opprette spill");
   revalidatePath(`/admin/tournaments/${tournamentSlug}`);
 }

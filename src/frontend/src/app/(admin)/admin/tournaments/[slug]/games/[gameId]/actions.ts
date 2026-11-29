@@ -1,8 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
-
-// API-basis-URL — hentes fra miljøvariabel eller faller tilbake til localhost
-const API_BASE = process.env.API_BASE_URL ?? "http://localhost:5000";
+import { apiFetch } from "@/lib/api";
 
 // Legger til en deltaker i et spill via POST /api/v1/games/:gameId/participants
 export async function addParticipantAction(
@@ -10,7 +8,7 @@ export async function addParticipantAction(
   personId: string,
   tournamentSlug: string
 ) {
-  await fetch(`${API_BASE}/api/v1/games/${gameId}/participants`, {
+  await apiFetch(`/api/v1/games/${gameId}/participants`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ personId }),
@@ -28,12 +26,11 @@ export async function completeGameAction(
   const secondPlace = formData.getAll("secondPlace") as string[];
   const thirdPlace = formData.getAll("thirdPlace") as string[];
 
-  const res = await fetch(`${API_BASE}/api/v1/games/${gameId}/complete`, {
+  await apiFetch(`/api/v1/games/${gameId}/complete`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ gameId, firstPlace, secondPlace, thirdPlace }),
   });
 
-  if (!res.ok) throw new Error("Kunne ikke fullføre spill");
   revalidatePath(`/admin/tournaments/${tournamentSlug}/games/${gameId}`);
 }
