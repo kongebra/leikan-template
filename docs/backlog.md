@@ -9,6 +9,11 @@ Oppgavene til workshopen. Se [WORKSHOP.md](../WORKSHOP.md) for hvordan de brukes
 > Åpenheten er med vilje.
 > Du må tolke, utforske koden og gi agenten kontekst, gjerne sammen med andre.
 
+> **Kort tid?**
+> Storyer merket *(liten)* rekker du gjennom hele flyten på en workshopdag.
+> Story 9 er brukt i eksemplene i [examples/](../examples/README.md).
+> Les eksemplene etter at du har prøvd selv.
+
 ## Produkteierens innledning
 
 Trønder Leikan brukes på hver lagtur og på fredagspils gjennom året.
@@ -52,16 +57,16 @@ Alle på et lag skal få det laget fortjener.
 
 ## Historikk og rettelser
 
-### 9. Tenk deg om før du sletter
+### 9. Tenk deg om før du sletter *(liten, brukt i eksemplene)*
 Som administrator vil jeg få vite hva som står på spill før jeg sletter en person, for eksempel hvor mange spill og poeng personen har.
 Jeg vil ikke kunne ødelegge en hel turnering med ett uforsiktig klikk.
 
-### 10. Stopp meg før jeg roter det til
+### 10. Stopp meg før jeg roter det til *(liten)*
 Som arrangør vil jeg bli stoppet hvis jeg registrerer noe som ikke gir mening: samme person på flere pallplasser, noen som ikke var med, eller et spill som allerede finnes i turneringen.
 Jeg vil kunne rette feilen med det samme uten å begynne på nytt.
 Uavgjort skal fortsatt være lov, det er ikke en feil.
 
-### 11. Når ble det spilt?
+### 11. Når ble det spilt? *(liten)*
 Som administrator vil jeg kunne registrere når et spill ble spilt, slik at vi ser sesongen utfolde seg fra første til siste kveld.
 Jeg vil kunne huske hvilken tur eller fredagspils et spill hørte til.
 
@@ -108,10 +113,10 @@ Jeg trenger ikke være administrator for det, men det skal ikke være mulig å l
 
 ## Opplevelse i rommet
 
-### 21. Resultat fra mobilen
+### 21. Resultat fra mobilen *(liten)*
 Som arrangør av et spill vil jeg registrere hvem som kom på pallen fra mobilen mens vi står i hagen, på under et minutt.
 
-### 22. Benken
+### 22. Benken *(liten)*
 Som turneringseier vil jeg se hvilke ansatte som ikke har vært med på et eneste spill i turneringen ennå.
 Jeg vil kunne vise det fram som en vennlig utfordring til dem om å bli med neste gang.
 

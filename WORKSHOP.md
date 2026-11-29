@@ -12,6 +12,7 @@ Hver kjøring av workshopen har en egen agenda som velger modulene.
 Oppgavene bruker user stories fra [docs/backlog.md](docs/backlog.md).
 Domenet er beskrevet i [docs/TRONDER_LEIKAN.md](docs/TRONDER_LEIKAN.md).
 Teknisk oppsett står i [README.md](README.md).
+Ferdige eksempler på filene du lager, ligger i [examples/](examples/README.md).
 
 ## Finn agendaen din
 
