@@ -46,7 +46,8 @@ Vi bruker ikke workshoptid på oppstartsfeil.
 
 3. Kjør `./bootstrap.sh` (macOS/Linux) eller `pwsh -ExecutionPolicy Bypass -File .\bootstrap.ps1` (Windows).
    Alt påkrevd skal være grønt.
-   Det krever blant annet Docker eller Podman som kjører, og Node.js 26 eller nyere.
+   Det krever blant annet Docker eller Podman som kjører, Node.js 26 eller nyere og Aspire CLI 17 eller nyere.
+   Installer Aspire CLI med `curl -sSL https://aspire.dev/install.sh | bash` (macOS og Linux) eller `irm https://aspire.dev/install.ps1 | iex` (Windows).
    Windows-scriptet krever PowerShell 7 eller nyere.
    Windows PowerShell 5.1, som følger med Windows, holder ikke.
    Sier Windows at `pwsh` ikke finnes, installer det og åpne en ny terminal:

@@ -11,6 +11,7 @@ Domenet er beskrevet i [docs/TRONDER_LEIKAN.md](docs/TRONDER_LEIKAN.md).
 
 - [Teknologistack](#teknologistack)
 - [Kom i gang](#kom-i-gang)
+- [Lisenser](#lisenser)
 
 ---
 
@@ -32,14 +33,15 @@ Domenet er beskrevet i [docs/TRONDER_LEIKAN.md](docs/TRONDER_LEIKAN.md).
 ### Forutsetninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) eller [Podman](https://podman.io/docs/installation) (PostgreSQL og Zitadel kjører i containere). Se [Podman](#podman) under
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) eller [Podman](https://podman.io/docs/installation) (PostgreSQL og Zitadel kjører i containere). Se [Podman](#podman) og [Lisenser](#lisenser) under
+- [Aspire CLI 17 eller nyere](https://aspire.dev/get-started/install-cli/). Installer med `curl -sSL https://aspire.dev/install.sh | bash` (macOS og Linux) eller `irm https://aspire.dev/install.ps1 | iex` (Windows)
 - [Node.js 26 eller nyere](https://nodejs.org/en/download) med npm (frontend)
 - [Git](https://git-scm.com/downloads)
 - [PowerShell 7 eller nyere](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows) på Windows. Windows PowerShell 5.1, som følger med Windows, holder ikke. Installer med `winget install --id Microsoft.PowerShell --source winget`
 - [GitHub CLI](https://cli.github.com/) er anbefalt til issues og PR-er, men GitHub MCP eller nettleseren fungerer også
 
-Aspire trenger ingen workload; AppHost bruker `Aspire.AppHost.Sdk` fra NuGet.
-[Aspire CLI](https://aspire.dev/get-started/install-cli/) er valgfritt.
+Aspire trenger ingen workload.
+Fra Aspire 17 henter AppHost dashboardet og orkestreringen fra Aspire CLI, så CLI-en er påkrevd.
 
 Sjekk at alt er på plass:
 
@@ -197,4 +199,22 @@ Sett environment-variabel `ConnectionStrings__tronderleikan` til en PostgreSQL-c
 ```bash
 dotnet run --project src/TronderLeikan.API
 ```
+
+---
+
+## Lisenser
+
+Alle .NET- og npm-avhengighetene har permissive lisenser som MIT, Apache-2.0, BSD og ISC.
+Noen få npm-pakker som følger med Next.js og Tailwind, har MPL-2.0 eller LGPL-3.0.
+De brukes uendret, og det krever ingenting så lenge du kjører appen lokalt.
+
+To ting er verdt å vite:
+
+- **Docker Desktop** krever betalt abonnement når selskapet har flere enn 250 ansatte eller mer enn 10 millioner dollar i årlig omsetning.
+  Se [Docker sin FAQ](https://www.docker.com/pricing/faq).
+  [Podman](#podman) er gratis og virker like godt her.
+- **Zitadel** er AGPL-3.0.
+  Vi kjører det offisielle imaget uendret og lokalt, og bruker det bare via OIDC.
+  Det gir ingen plikter for koden din.
+  Endrer du Zitadel selv og tilbyr det til andre over nett, gjelder AGPL.
 

@@ -92,11 +92,12 @@ else
   warn "GitHub CLI mangler (anbefalt, GitHub MCP eller nettleseren er alternativer)" "https://cli.github.com/"
 fi
 
-# Aspire CLI er valgfritt: AppHost bygger med Aspire.AppHost.Sdk fra NuGet, men CLI gir «aspire run» og MCP-server
-if command -v aspire >/dev/null 2>&1; then
-  ok "Aspire CLI $(aspire --version 2>/dev/null | head -1 | cut -d'+' -f1)"
+# Aspire CLI 17+ er påkrevd. Aspire 17 henter dashboard og orkestrering fra CLI-ens bundle, ikke fra NuGet
+aspire_version=$(command -v aspire >/dev/null 2>&1 && aspire --version 2>/dev/null | head -1 | cut -d'+' -f1)
+if [ -n "$aspire_version" ] && [ "${aspire_version%%.*}" -ge 17 ] 2>/dev/null; then
+  ok "Aspire CLI $aspire_version"
 else
-  warn "Aspire CLI mangler (valgfritt, men trengs for Aspire MCP)" "https://aspire.dev/get-started/install-cli/"
+  fail "Aspire CLI 17 eller nyere mangler${aspire_version:+ (fant $aspire_version)}" "Kjør: curl -sSL https://aspire.dev/install.sh | bash, og åpne en ny terminal"
 fi
 
 # Agent-harness. Claude Code er default i workshopen, men andre er lov

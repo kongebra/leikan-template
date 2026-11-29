@@ -85,9 +85,13 @@ if (Has gh) {
 }
 else { Warn "GitHub CLI mangler (anbefalt, GitHub MCP eller nettleseren er alternativer)" "https://cli.github.com/" }
 
-# Aspire CLI er valgfritt: AppHost bygger med Aspire.AppHost.Sdk fra NuGet, men CLI gir «aspire run» og MCP-server
-if (Has aspire) { Ok "Aspire CLI $((aspire --version 2>$null | Select-Object -First 1) -split '\+' | Select-Object -First 1)" }
-else { Warn "Aspire CLI mangler (valgfritt, men trengs for Aspire MCP)" "https://aspire.dev/get-started/install-cli/" }
+# Aspire CLI 17+ er påkrevd. Aspire 17 henter dashboard og orkestrering fra CLI-ens bundle, ikke fra NuGet
+$aspireVersion = if (Has aspire) { ((aspire --version 2>$null | Select-Object -First 1) -split '\+')[0] } else { $null }
+if ($aspireVersion -and [int]($aspireVersion -split '\.')[0] -ge 17) { Ok "Aspire CLI $aspireVersion" }
+else {
+    $found = if ($aspireVersion) { " (fant $aspireVersion)" } else { "" }
+    Fail "Aspire CLI 17 eller nyere mangler$found" "Kjør: irm https://aspire.dev/install.ps1 | iex, og åpne en ny terminal"
+}
 
 # Agent-harness. Claude Code er default i workshopen, men andre er lov
 # 2.1.281 er første versjon som leser AGENTS.md i alle sesjoner, også med telemetri av
