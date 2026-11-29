@@ -1,6 +1,6 @@
 namespace TronderLeikan.Application.Common.Interfaces;
 
-// Abstraksjon mot bildeprosessering — Application kjenner ikke til ImageSharp
+// Abstraksjon mot bildeprosessering - Application kjenner ikke til SkiaSharp
 public interface IImageProcessor
 {
     Task<byte[]> ProcessPersonImageAsync(Stream input, CancellationToken ct);

@@ -14,7 +14,7 @@ public static class DependencyInjection
     {
         // Registrer IDateTimeProvider først — brukes av AppDbContext
         services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
-        services.AddSingleton<IImageProcessor, ImageSharpImageProcessor>();
+        services.AddSingleton<IImageProcessor, SkiaImageProcessor>();
         services.AddSingleton<IMessagePublisher, InMemoryMessagePublisher>();
 
         services.AddDbContext<AppDbContext>(options =>
