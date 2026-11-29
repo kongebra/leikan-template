@@ -19,5 +19,8 @@ Filene heter `*.eksempel.md` med vilje.
 Agenter laster `AGENTS.md` fra mappene de leser i, og skills og agenter fra `.claude/`.
 Med disse navnene laster ingen harness eksemplene av seg selv.
 
+Kopieringsstiene `.claude/agents/` og `.claude/skills/` gjelder Claude Code.
+Bruker du en annen harness, se tabellen under [Andre harnesser](../WORKSHOP.md#andre-harnesser) i `WORKSHOP.md`.
+
 Deny-regelen for secrets ligger ikke her.
 Den er aktiv i [.claude/settings.json](../.claude/settings.json), se [`hooks.json`](../workshop/hooks.md).

@@ -40,13 +40,13 @@ Vi bruker ikke workshoptid på oppstartsfeil.
    ```
    git remote add template https://github.com/kongebra/leikan-template.git
    git fetch template
-   git checkout template/main -- WORKSHOP.md workshop docs/backlog.md
+   git checkout template/main -- WORKSHOP.md workshop examples docs .gitignore
    git commit -m "Oppdater workshopmateriell fra templaten"
    ```
 
 3. Kjør `./bootstrap.sh` (macOS/Linux) eller `pwsh -ExecutionPolicy Bypass -File .\bootstrap.ps1` (Windows).
    Alt påkrevd skal være grønt.
-   Det krever blant annet Node.js 26 eller nyere.
+   Det krever blant annet Docker eller Podman som kjører, og Node.js 26 eller nyere.
    Windows-scriptet krever PowerShell 7 eller nyere.
    Windows PowerShell 5.1, som følger med Windows, holder ikke.
    Sier Windows at `pwsh` ikke finnes, installer det og åpne en ny terminal:
@@ -63,7 +63,7 @@ Vi bruker ikke workshoptid på oppstartsfeil.
    Du skal se to turneringer med scoreboard.
 7. Legg til `/admin` på samme adresse, logg inn med `zitadel-admin@zitadel.localhost` og `Password1!`.
 8. Du har lisens til harnessen din.
-   Agendaen din sier hvem du melder fra til hvis den mangler.
+   Mangler den, si fra til fasilitator.
 9. Harnessen din er installert og innlogget.
    Fasilitator kjører Claude Code, men alle harnesser kan brukes, se «Andre harnesser» bakerst.
    Bruker du Claude Code, skal `claude --version` vise 2.1.281 eller nyere.
@@ -74,7 +74,7 @@ Vi bruker ikke workshoptid på oppstartsfeil.
 - GitHub CLI, innlogget med `gh auth login`.
   Brukes til issues og PR-er.
 - Aspire MCP, så agenten kan lese logger og ressursstatus selv.
-  Sjekk med `claude mcp list`.
+  Sjekk med `claude mcp list` (gjelder Claude Code).
 - Playwright MCP med `npx playwright install chromium`, så agenten kan bevise ting i nettleseren.
 
 **Ta med**
@@ -83,7 +83,7 @@ Vi bruker ikke workshoptid på oppstartsfeil.
   For Claude Code er det `~/.claude/CLAUDE.md`.
 
 Hvis noe stopper, sjekk «Feilsøking» i [README.md](README.md#feilsøking) først.
-Meld så fra i kanalen som agendaen din oppgir, med feilmeldingen.
+Meld så fra i kanalen fasilitator oppgir, med feilmeldingen.
 
 ## Modulene
 
@@ -98,8 +98,8 @@ Hver modul ligger i en egen fil i [workshop/](workshop/).
 | [Spec review](workshop/spec-review.md) | Å la subagenter med fersk kontekst finne hull i specen |
 | [`PLAN.md`](workshop/plan.md) | Å planlegge og implementere fra specen, gjerne med parallelle slices |
 | [`SKILL.md`](workshop/skill.md) | Å gjøre gjentakelser om til noe gjenbrukbart |
-| [`/insights`](workshop/insights.md) | Å lese hvordan du jobber, og gjøre funn om til regler |
-| [`hooks.json`](workshop/hooks.md) | Det som aldri skal skje: hooks, deny-regler og sandkasse |
+| [`/insights`](workshop/insights.md) | Å lese hvordan du jobber, og gjøre funn om til regler (gjelder Claude Code) |
+| [`hooks.json`](workshop/hooks.md) | Det som aldri skal skje: hooks, deny-regler og sandkasse (deny-øvelsen gjelder Claude Code) |
 | [`SUBAGENTS.md`](workshop/subagents.md) | Å delegere, og code review og PR-format før PR |
 | [`SUMMARY.md`](workshop/summary.md) | Å bruke alt, og oppsummere |
 
@@ -122,6 +122,7 @@ Tolk, utforsk koden og gi agenten kontekst, gjerne sammen med andre.
 
 Prinsippene er de samme.
 Bruker du noe annet enn Claude Code, må du gjøre en liten innsats selv.
+Celler merket `ikke verifisert` er ikke sjekket mot harnessens dokumentasjon.
 
 | Begrep | Claude Code | Codex CLI | GitHub Copilot | pi |
 |---|---|---|---|---|
@@ -130,6 +131,9 @@ Bruker du noe annet enn Claude Code, må du gjøre en liten innsats selv.
 | Skills | `.claude/skills/` | `.agents/skills/` | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | Skills |
 | Hooks | `.claude/settings.json` | `hooks.json` eller `config.toml` | `.github/hooks/*.json`; CLI leser også hooks i `.claude/settings.json` | TypeScript-extensions |
 | Subagenter | Naturlig språk eller `.claude/agents/` | `.codex/agents/` | `.github/agents/*.agent.md` | Extension eller flere prosesser |
+| Deny-regler | `permissions.deny` i `.claude/settings.json` | ikke verifisert | ikke verifisert | ikke verifisert |
+| MCP | `claude mcp`, `.mcp.json` | ikke verifisert | ikke verifisert | ikke verifisert |
+| Slash-kommandoer `/init`, `/context`, `/insights` | Alle tre finnes | ikke verifisert | ikke verifisert | ikke verifisert |
 | Worktrees | `git worktree add`, eller `claude --worktree` med `worktree.baseRef: "head"` | `codex --worktree` eller `/worktree` (detached HEAD, lag en branch før du merger), eller `git worktree` | `git worktree` | `git worktree` |
 
 ## Vokabular
@@ -143,6 +147,8 @@ Bruker du noe annet enn Claude Code, må du gjøre en liten innsats selv.
 | Spec review | Ferske subagenter leser specen og koden og finner hull, før noe bygges. |
 | Goldfish | Subagent uten samtalen. Den leser bare specen og koden, og har derfor ingen bias fra samtalen. |
 | Elephant | Økta med full kontekst. Den intervjuer deg og skriver specen. |
+| EGM | Elephant Goldfish Model. Mønsteret med elephant og goldfish, og skills med `egm-`-prefiks. |
+| superpowers | Skills fra obra/superpowers for hele flyten, blant annet `brainstorming`. |
 | Parallelle slices | Deler av en plan som ikke har felles filer, så flere subagenter kan implementere samtidig. |
 | Plan mode | Agenten utforsker og planlegger uten å endre filer før du godkjenner. |
 | `AGENTS.md` | Instruksene agenten leser ved oppstart. Kort, sant, gjelder alltid. |

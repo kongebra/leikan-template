@@ -16,7 +16,8 @@ En hook er noe den ikke kan la være.
 - Trigg hooken med vilje.
   En hook som aldri har fyrt, er bare en hypotese.
 - Klassikere: blokker endringer i testfiler, eller la en Stop-hook kjøre testene før agenten sier at den er ferdig.
-- Repoet har allerede en deny-regel i `.claude/settings.json` som nekter agenten å lese secrets.
+- Gjelder Claude Code: repoet har allerede en deny-regel i `.claude/settings.json` som nekter agenten å lese secrets.
+  Andre harnesser har egne regler, se [andre harnesser](../WORKSHOP.md#andre-harnesser).
   I Leikan ligger de ikke i `.env`, men i `src/TronderLeikan.AppHost/zitadel-bootstrap/` og i user secrets under hjemmemappen (`~/.microsoft/usersecrets/`, på Windows `%APPDATA%\Microsoft\UserSecrets`).
   Be agenten lese `src/TronderLeikan.AppHost/zitadel-bootstrap/admin.pat`, og se at den blir nektet.
   Legg så inn en regel for noe annet agenten ikke skal røre.

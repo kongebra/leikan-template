@@ -30,6 +30,7 @@ For hver slice skriver planen:
 Reglene er enkle:
 
 - Ingen fil står i to slices.
+- En liten story trenger bare én slice, og det er greit.
 - Det slicene deler, for eksempel formen på et API-kall, bestemmer planen før noen begynner.
 - En slice som trenger resultatet av en annen, kjører etterpå.
 - Er du usikker, bruk én implementer.
@@ -51,6 +52,9 @@ Skriv hand-offen selv:
 Claude Code kan velge en fork, som arver hele samtalen og hovedmodellen.
 Skriv «ikke fork, bruk en fersk subagent» i hand-offen.
 
+Jobber subagenten i en worktree, ser den ikke `SPEC.md` og `PLAN.md`, fordi git ignorerer dem.
+Kopier filene inn i worktreen, eller lim innholdet inn i hand-offen.
+
 ## Oppgave
 
 **Start**
@@ -62,6 +66,8 @@ Skriv «ikke fork, bruk en fersk subagent» i hand-offen.
    Les den som implementer: må noe gjettes?
 3. Gi planen til en subagent som implementerer, med en hand-off som over.
    Første slice bygges med test først.
+   Har planen bare én slice, er det den hele planen.
+4. Kjør AppHost i en egen terminal mens agenten jobber, så du kan se resultatet underveis.
 
 Hvor mye du styrer underveis, er opp til deg.
 Det kommer til å variere, og det er noe av det vi snakker om i recap.
@@ -95,7 +101,7 @@ Det kommer til å variere, og det er noe av det vi snakker om i recap.
 - Kjør `/context` etter utforskningen.
   Hvor mye kostet det å lese seg opp?
 
-**Ferdig når:** første slice bygger, sjekken fra planen er kjørt, og du kan forklare forskjellen på spec og plan.
+**Ferdig når:** hele planen bygger, eller første slice hvis planen har flere, sjekken fra planen er kjørt, og du kan forklare forskjellen på spec og plan.
 
 **Recap:**
 

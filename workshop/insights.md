@@ -1,5 +1,8 @@
 # `/insights`
 
+*Gjelder Claude Code.*
+Har du en annen harness, se [andre harnesser](../WORKSHOP.md#andre-harnesser) for noe tilsvarende.
+
 **Mål:** du gjør ett funn fra `/insights` om til en regel, en skill eller en hook.
 
 **Du trenger:** noen økter med agenten på maskinen din.

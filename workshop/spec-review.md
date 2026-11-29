@@ -71,6 +71,8 @@ En runde går slik:
 3. Er det Blocker eller Major igjen som ikke er avgjort, start en ny runde med nye ferske subagenter.
 
 En runde er ren når ingen uavgjort Blocker eller Major gjenstår.
+Bare uavgjorte Blocker og Major hindrer en ren runde.
+Nit kan du la stå.
 Vi stopper ved første rene runde, eller etter tre runder.
 
 EGM er strengere: spec er ferdig først etter to rene runder på rad, og taket er fem runder.
@@ -100,7 +102,19 @@ Skriv «ikke fork, bruk en fersk subagent» i hand-offen.
 
 **Start**
 
-1. Be hovedagenten starte to eller tre subagenter, én per ståsted, med hand-offen over.
+Kopier denne prompten til hovedagenten:
+
+```
+Start to eller tre ferske subagenter, ikke fork, én per ståsted:
+zoom-out, comprehension og implementation readiness.
+Bruk hand-offen fra workshop/spec-review.md, med ett ståsted per subagent.
+Hver skal lese SPEC.md i rota og koden den peker til.
+Samle funnene med alvorlighetsgrad. Ikke endre specen selv.
+```
+
+1. Start subagentene med prompten over.
+   En spec peker til begreper og endepunkter, ikke filer.
+   Goldfish finner koden selv.
 2. Les funnene.
    Fiks, avvis med begrunnelse eller svar.
    Oppdater `SPEC.md`.

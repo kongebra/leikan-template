@@ -79,6 +79,9 @@ PR-formatet bruker du i [`SUBAGENTS.md`](subagents.md).
    Gi agenten storyen din.
 2. Be agenten intervjue deg om storyen, ett spørsmål om gangen, før den skriver noe.
    Be den lese koden der storyen treffer, så spørsmålene bygger på det som faktisk finnes.
+   Spør agenten om noe ingen kan svare på, fordi produkteieren er borte?
+   Svar med din beste vurdering, og før det opp som et åpent spørsmål i specen.
+   Se [examples/SPEC.eksempel.md](../examples/SPEC.eksempel.md).
 3. Be agenten skrive `SPEC.md` fra intervjuet, med bakgrunn, akseptkriterier, ikke-mål og åpne spørsmål.
    Ingen implementasjonssteg.
 4. Les specen som en reviewer.

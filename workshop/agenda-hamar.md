@@ -46,6 +46,7 @@ Hele dagen følger én flyt, og hver modul er ett steg i den.
 `Ingest -> Spec -> Spec review -> Plan -> Implement -> Code review -> PR`
 
 Du velger én story fra [docs/backlog.md](../docs/backlog.md) i første modul.
+Er det første gang med en kodeagent, velg en story merket *(liten)*.
 Den tar du med deg gjennom alle stegene.
 Ingen feiler workshopen fordi storyen ikke ble ferdig.
 Det som ikke gikk, er også læring.
@@ -59,11 +60,11 @@ Bruk «Utforsk» og «Ferdig tidlig» når du har tid.
 
 | # | Modul | Kortet | Ferdig når |
 |---|---|---|---|
-| 1 | [`AGENTS.md`](agents.md) | Kjør `/init`, kutt, gi fila navnet `AGENTS.md`, og velg en story. | `AGENTS.md` er committet, og du kan forklare storyen din. |
+| 1 | [`AGENTS.md`](agents.md) | Kjør `/init`, kutt, gi fila navnet `AGENTS.md`, og velg en story. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet, og du kan forklare storyen din. |
 | 2 | [`SPEC.md`](spec.md) | La agenten intervjue deg om storyen, og skriv `SPEC.md`. | Hvert akseptkriterium kan svares ja eller nei, og specen har ingen implementasjonssteg. |
 | 3 | [Spec review](spec-review.md) | Kjør to eller tre goldfish-reviewere på `SPEC.md`, avgjør funnene, og stopp etter maks tre runder. | Alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
 | 4 | [`PLAN.md`](plan.md) | Skriv `PLAN.md` fra specen, og gi den til en subagent som implementerer. | Første slice bygger, og sjekken fra planen er kjørt. |
-| 5 | [Code review og PR](subagents.md) | Kjør review-subagenter på diffen, rett funnene, lag en PR-skill, og åpne en draft-PR. | Funnene er fulgt opp, og PR-en har akseptkriteriene med bevis. |
+| 5 | [Code review og PR](subagents.md) | Kjør review-subagenter på diffen, rett funnene, og åpne en draft-PR. | Funnene er fulgt opp, draft-PR-en er oppe, og beskrivelsen har akseptkriteriene med bevis. |
 
 ### Spec og plan er to steg
 
@@ -76,8 +77,8 @@ Tabellen i [`SPEC.md`](spec.md#spec-og-plan-er-to-ting) viser forskjellen.
 ### PR-skillen
 
 [`SKILL.md`](skill.md) er ikke en egen modul i Hamar.
-Den kommer inn i kort 5.
-Du gjør PR-formatet fra [Code review og PR](subagents.md#pr-formatet) til en skill, og bruker den når du lager PR-en.
+Den er valgfri i kort 5.
+Har du tid, gjør du PR-formatet fra [Code review og PR](subagents.md#pr-formatet) til en skill, og bruker den når du lager PR-en.
 Les «Utforsk» i [`SKILL.md`](skill.md) for hva som gjør en skill god.
 
 ## Dagen

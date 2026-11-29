@@ -3,7 +3,8 @@
 Oppgavene til workshopen. Se [WORKSHOP.md](../WORKSHOP.md) for hvordan de brukes.
 
 > **Hensikt**
-> Velg én av de nummererte storyene i `AGENTS.md`-modulen, og ta den med deg gjennom resten av workshopen.
+> Du velger story i første modul, [`AGENTS.md`](../workshop/agents.md), der du også skriver `AGENTS.md`.
+> Den tar du med deg gjennom resten av workshopen.
 > Overskriftene over storyene er temaer som hjelper deg å velge.
 > Storyene er skrevet slik en produkteier bestiller: kort, i brukerens språk, uten teknisk løsning.
 > Åpenheten er med vilje.
@@ -11,7 +12,9 @@ Oppgavene til workshopen. Se [WORKSHOP.md](../WORKSHOP.md) for hvordan de brukes
 
 > **Kort tid?**
 > Storyer merket *(liten)* rekker du gjennom hele flyten på en workshopdag.
+> Storyer merket *(stor)* er mer enn en dag alene.
 > Story 9 er brukt i eksemplene i [examples/](../examples/README.md).
+> Vil du ha utfordringen, så velg ikke story 9.
 > Les eksemplene etter at du har prøvd selv.
 
 ## Produkteierens innledning
@@ -46,10 +49,12 @@ De skal få forskjellige poeng ut fra rollen sin.
 ### 6. Bytte avdeling midt i sesongen
 Som administrator vil jeg kunne flytte en person til en annen avdeling midt i sesongen.
 Jeg vil vite om det er den gamle eller den nye avdelingen som får poengene som allerede er tjent.
+*Bygger på story 3.*
 
 ### 7. Nye regler midt i sesongen
 Som turneringseier vil jeg kunne endre poengreglene i en pågående turnering uten at spill som allerede er spilt får nye poeng i ettertid, fordi deltakerne spilte under reglene som gjaldt da.
 Jeg vil også kunne velge å bruke de nye reglene bakover hvis vi blir enige om det.
+*Deler grunnlag med story 14 og 19: hva som ble gitt under hvilke regler, og hvem som endret.*
 
 ### 8. Lagspill
 Som arrangør vil jeg kunne arrangere spill der deltakerne konkurrerer i lag, som stafett, quiz eller kubb tre mot tre, slik at plasseringene gjelder laget og ikke én og én person.
@@ -66,7 +71,7 @@ Som arrangør vil jeg bli stoppet hvis jeg registrerer noe som ikke gir mening: 
 Jeg vil kunne rette feilen med det samme uten å begynne på nytt.
 Uavgjort skal fortsatt være lov, det er ikke en feil.
 
-### 11. Når ble det spilt? *(liten)*
+### 11. Når ble det spilt?
 Som administrator vil jeg kunne registrere når et spill ble spilt, slik at vi ser sesongen utfolde seg fra første til siste kveld.
 Jeg vil kunne huske hvilken tur eller fredagspils et spill hørte til.
 
@@ -75,7 +80,7 @@ Som turneringsansvarlig vil jeg kunne avslutte en turnering slik at den fryses o
 Vinneren skal kåres ordentlig på skjermen, slik at det føles som en skikkelig seier og ikke en rad i en tabell.
 Etterpå skal turneringen vises som historisk.
 
-### 13. Min historikk
+### 13. Min historikk *(stor)*
 Som deltaker vil jeg se alt jeg har vært med på over tid: plasseringer, hvordan poengene har utviklet seg fra turnering til turnering, og om jeg stort sett deltar, arrangerer eller ser på.
 Jeg vil kjenne meg igjen i historien om meg, ikke bare se en lang liste med tall.
 Det skal være like meningsfullt for noen med to spill som for noen med to sesonger bak seg.
@@ -83,17 +88,18 @@ Det skal være like meningsfullt for noen med to spill som for noen med to seson
 ### 14. Rette et resultat
 Som arrangør vil jeg kunne rette et resultat etter at spillet er markert som ferdig, fordi vi ofte oppdager dagen etter at vi byttet om andre- og tredjeplass.
 Scoreboard og historikk skal bli riktige med en gang, og alle skal forstå at noe ble rettet.
+*Deler grunnlag med story 7 og 19.*
 
 ### 15. To av samme kollega
 Som administrator vil jeg kunne slå sammen to personer som egentlig er samme kollega, for eksempel «Kari» og «Kari Nordmann», slik at historikk og poeng samles på én person.
 Ingen poeng skal forsvinne eller telles dobbelt.
 
-### 16. Hent inn folk
+### 16. Hent inn folk *(stor)*
 Som administrator vil jeg importere alle ansatte fra en liste i stedet for å taste inn en og en, og oppdatere lista når noen begynner eller slutter.
 
 ## Tilgang og identitet
 
-### 17. Påmelding
+### 17. Påmelding *(stor)*
 Som deltaker vil jeg melde meg på kommende spill selv og se hvem andre som er påmeldt, så arrangøren ikke må mase i Slack.
 Noen spill har færre plasser enn folk som vil være med, og da skal det være tydelig og oppleves rettferdig hvem som får plass og hvem som står på venteliste.
 Jeg vil også kunne melde meg av.
@@ -102,12 +108,14 @@ Jeg vil også kunne melde meg av.
 Som administrator vil jeg at bare innloggede administratorer kan opprette og endre turneringer, spill og resultater.
 Alle skal fortsatt kunne se scoreboardet uten å logge inn.
 Vi har allerede en innloggingsløsning, bruk den.
+I dag er API-et åpent: bare admin-sidene i frontend er låst.
 
 ### 19. Hvem rørte dette?
 Som administrator vil jeg kunne se hvem som endret et resultat og når, rett fra resultatet, fordi vi har hatt diskusjoner om hva som egentlig skjedde.
 Jeg trenger ikke en logg over alt som skjer i systemet, bare svar på det konkrete spørsmålet.
+*Deler grunnlag med story 7 og 14.*
 
-### 20. Appen kjenner meg igjen
+### 20. Appen kjenner meg igjen *(stor)*
 Som ansatt vil jeg kunne logge inn og bli kjent igjen som meg selv, slik at jeg ser meg selv uthevet på scoreboardet og har en egen side uten å lete etter navnet mitt.
 Jeg trenger ikke være administrator for det, men det skal ikke være mulig å late som jeg er en annen kollega.
 
@@ -116,7 +124,7 @@ Jeg trenger ikke være administrator for det, men det skal ikke være mulig å l
 ### 21. Resultat fra mobilen *(liten)*
 Som arrangør av et spill vil jeg registrere hvem som kom på pallen fra mobilen mens vi står i hagen, på under et minutt.
 
-### 22. Benken *(liten)*
+### 22. Benken
 Som turneringseier vil jeg se hvilke ansatte som ikke har vært med på et eneste spill i turneringen ennå.
 Jeg vil kunne vise det fram som en vennlig utfordring til dem om å bli med neste gang.
 
@@ -124,14 +132,14 @@ Jeg vil kunne vise det fram som en vennlig utfordring til dem om å bli med nest
 Som kollega vil jeg kunne registrere et spill og lese pallen like greit enten jeg styrer alt med tastaturet eller ikke skiller gull, sølv og bronse på fargen.
 Jeg skal ikke måtte be noen andre gjøre det for meg fordi appen ikke fungerer for meg.
 
-### 24. Storskjermen som lever
+### 24. Storskjermen som lever *(stor)*
 Som tilskuer i lokalet vil jeg se scoreboardet på storskjermen uten menyer og støy, lesbart fra andre siden av bordet, uten at noen må sitte og styre det.
 Når et spill blir ferdig, skal stillingen oppdatere seg selv, og hele rommet skal merke det når noen tar ledelsen.
 
 ### 25. Rekorder og streaks
-Som lagmedlem vil jeg se morsom statistikk: flest seire, lengst seiersrekke, flest ganger på sisteplass, mest lojale tilskuer.
+Som lagmedlem vil jeg se morsom statistikk: flest seire, lengst seiersrekke, mest lojale tilskuer.
 
-### 26. Utslagsturnering
+### 26. Utslagsturnering *(stor)*
 Som arrangør vil jeg kunne kjøre et spill som utslagsturnering, der vinnerne går videre runde for runde til vi har en finale, slik at jeg slipper å tegne treet på et papir.
 Antall deltakere stemmer sjelden med en fin turneringsstørrelse, og ingen skal føle seg forbigått.
 Resultatet skal ende opp som en vanlig plassering som gir poeng.

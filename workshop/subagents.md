@@ -61,24 +61,25 @@ Lag så PR med formatet over, og åpne den som draft.
 
 **Utforsk**
 
-- La subagenten kjøre på en mindre og raskere modell.
+- La subagenten kjøre på en billigere modell.
   Legg regelen i din personlige instruksfil.
 - Kjør `/context` før og etter at du delegerer.
   Hva ble igjen i hovedsesjonen?
-- Lag en definert subagent i `.claude/agents/`.
+- Lag en definert subagent i `.claude/agents/` (gjelder Claude Code).
+  Se [examples/reviewer.eksempel.md](../examples/reviewer.eksempel.md).
   Start gjerne fra en samling, men les den før du bruker den: [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents), [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code), [github/awesome-copilot](https://github.com/github/awesome-copilot) eller [VoltAgent/awesome-codex-subagents](https://github.com/VoltAgent/awesome-codex-subagents).
-- Claude Code har også `/code-review` og `/security-review`.
+- Gjelder Claude Code: `/code-review` og `/security-review`.
   Sammenlign funnene med dine egne profiler.
 - Har du Copilot code review i GitHub: se hva den finner på PR-en etter at subagentene har reviewet.
 - Lag en skill for PR-formatet, og bruk den på neste PR.
+  Se [examples/skill-pr-beskrivelse.eksempel.md](../examples/skill-pr-beskrivelse.eksempel.md).
 
 **Ferdig tidlig**
 
 - Gjør reviewen til en definert subagent eller en skill, og bruk den før hver PR.
 - Kjør en profil til, og se om den finner noe de andre ikke fant.
 
-**Ferdig når:** funnene er fulgt opp, PR-en er oppe, subagentene kjørte på en billigere modell, og PR-beskrivelsen har akseptkriteriene med bevis.
-PR-en kan godt være en draft.
+**Ferdig når:** funnene er fulgt opp, draft-PR-en er oppe, og beskrivelsen har akseptkriteriene med bevis.
 
 **Recap:**
 

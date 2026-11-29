@@ -13,7 +13,7 @@ En skill er egentlig bare en prompt med et navn og en beskrivelse.
 
 **Utforsk**
 
-- Lag skillen i `.claude/skills/<navn>/SKILL.md`, eller personlig i `~/.claude/skills/`.
+- Lag skillen i `.claude/skills/<navn>/SKILL.md`, eller personlig i `~/.claude/skills/` (gjelder Claude Code, se [andre harnesser](../WORKSHOP.md#andre-harnesser)).
 - Bruk den på neste steg i storyen din, i en fersk sesjon.
 - Test begge veier: med `/navn`, og med naturlig språk uten å nevne skillen.
   Hentes den ikke, er beskrivelsen feil.

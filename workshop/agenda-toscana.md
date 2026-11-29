@@ -16,15 +16,14 @@ Gjør dem hjemme, minst tre dager før workshopen.
 
 Til denne workshopen gjelder dette i tillegg:
 
-- Du har lisens.
-  De fleste har Claude Code via Enterprise og GitHub Copilot via Enterprise.
-  Mangler du lisens, si fra i Slack-tråden før helgen.
+- Du har lisens til harnessen din.
+  Mangler du lisens, si fra til fasilitator i god tid.
 - Hvis noe stopper, sjekk «Feilsøking» i [README.md](../README.md#feilsøking) først.
-  Skriv så i Slack-tråden med feilmeldingen.
+  Meld så fra i kanalen fasilitator oppgir, med feilmeldingen.
 
 ## Hjelp
 
-Bruk Slack-tråden for spørsmål og feilmeldinger.
+Bruk kanalen fasilitator oppgir for spørsmål og feilmeldinger.
 Spør også sidemann.
 
 ## Modulene i rekkefølge
@@ -59,7 +58,7 @@ Flyten gjennom dagene er denne:
 ### [`AGENTS.md`](agents.md)
 
 Gjør modulen som den står.
-I recap: hva gjør du første dag hos kunden din?
+I recap: hva gjør du første dag på et nytt prosjekt?
 
 ### [`SPEC.md`](spec.md)
 
@@ -83,7 +82,7 @@ Hvor mye du styrer underveis, er opp til deg.
 Gjør modulen som den står.
 Gjør gjerne flyten fra de tre foregående modulene til en skill: intervju, spec, plan mode og bevis.
 Bruk skillen resten av workshopen, og forbedre den når den bommer.
-I recap: hvilken skill tar du med til kunden mandag?
+I recap: hvilken skill tar du med i det daglige arbeidet?
 
 ### Før du går
 
@@ -123,7 +122,7 @@ Gjør modulen som den står.
 Ta gjerne hook-funnet fra `/insights`, eller det testen av `AGENTS.md` viste.
 I plenum ser vi på et forslag til en felles standard for teamet.
 I recap: blir vi enige om den felles standarden?
-Spør også: hva ville kunden din krevd av sandkasse og tillatelser?
+Spør også: hva ville teamet ditt krevd av sandkasse og tillatelser?
 
 ### [`SUBAGENTS.md`](subagents.md)
 
@@ -131,7 +130,7 @@ Gjør modulen som den står.
 Dette er code review og PR for storyen din.
 Bruk PR-formatet i modulen.
 Har du laget en skill for PR-formatet, bruk den.
-I recap: hva ville du stolt på en agent-review med hos kunden?
+I recap: hva ville du stolt på en agent-review med?
 
 ### [`SUMMARY.md`](summary.md)
 
@@ -139,7 +138,7 @@ Gjør modulen som den står.
 I tillegg til valgene i modulen:
 
 - Ta det med til ditt eget repo.
-  Kundekode bare der kunden har sagt ja til agenten du bruker.
+  Bruk bare agenter som eieren av koden har sagt ja til.
 - Finn feilen i tre PR-er fra fasilitator.
   Finn den selv først, så med en agent i fersk kontekst, og sammenlign.
   Lot agenten seg lure av teksten den leste?
@@ -157,4 +156,4 @@ Spørsmålene står i slutten av [`SUMMARY.md`](summary.md).
 4. Når en `SKILL.md` lønner seg.
 5. Hvordan hooks og sandkasse stopper det som aldri skal skje.
 6. Erfaring med code review med subagent før PR, og et fast PR-format.
-7. Kunnskap til å foreslå et oppsett hos kunden din.
+7. Kunnskap til å foreslå et oppsett for teamet ditt.

@@ -10,11 +10,13 @@ Agenten lærer deg domenet, og fila vokser mens du lærer.
 **Start**
 
 1. Start en fersk sesjon og kjør `/init`.
-   Gi fila navnet `AGENTS.md` (`mv CLAUDE.md AGENTS.md`), og commit den urørt.
+   I Claude Code lager `/init` en `CLAUDE.md`.
+   Gi fila nytt navn til `AGENTS.md`, og commit den urørt.
    Da viser `git diff` senere hva du har endret.
 2. Les hver linje og spør: trenger vi dette?
    Kutt det agenten finner selv, som mappestrukturen.
 3. Velg en story fra [docs/backlog.md](../docs/backlog.md).
+   Er det første gang med en kodeagent, velg en story merket *(liten)*.
    Den tar du med deg resten av workshopen.
    La agenten lære deg domenet og vise hvor storyen treffer koden.
    Ikke bygg ennå, det gjør vi i [`PLAN.md`](plan.md).
@@ -51,15 +53,15 @@ Du trenger dem i [`SKILL.md`](skill.md).
 **Ferdig tidlig**
 
 - Hjelp sidemann, særlig den som er ny i verktøyet.
-- Kjør `/init` med Sonnet 5 i en fersk klone av templaten, så den ikke ser fila di.
-  Sammenlign med det Opus 5.5 lagde.
+- Kjør `/init` med en annen modell du har tilgang til (`/model`) i en fersk klone av templaten, så den ikke ser fila di.
+  Sammenlign med det første utkastet.
 - Flytt det som gjelder alle prosjektene dine til din personlige instruksfil.
   Har du en fra før, gjør den bedre.
 - Sammenlign din `git diff` mot `/init`-commiten med naboens.
-- Kjør `/context` og `/memory` før og etter.
+- Kjør `/context` og `/memory` før og etter (gjelder Claude Code).
   Stemmer det med det du trodde?
-- Legg regler for én del av repoet i `.claude/rules/` med `paths:`.
-- Se hva auto memory har skrevet om deg.
+- Legg regler for én del av repoet i `.claude/rules/` med `paths:` (gjelder Claude Code).
+- Se hva auto memory har skrevet om deg (gjelder Claude Code).
 - Jobber du i store repoer: les [Claude Code i store kodebaser](https://code.claude.com/docs/en/large-codebases).
 
 **Ferdig når:** `AGENTS.md` er committet, under omtrent 100 linjer, og du kan forklare storyen din.
