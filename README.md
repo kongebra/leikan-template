@@ -32,7 +32,7 @@ Domenet er beskrevet i [docs/TRONDER_LEIKAN.md](docs/TRONDER_LEIKAN.md).
 ### Forutsetninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (PostgreSQL og Zitadel kjører i containere)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) eller [Podman](https://podman.io/docs/installation) (PostgreSQL og Zitadel kjører i containere). Se [Podman](#podman) under
 - [Node.js 26 eller nyere](https://nodejs.org/en/download) med npm (frontend)
 - [Git](https://git-scm.com/downloads)
 - [PowerShell 7 eller nyere](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows) på Windows. Windows PowerShell 5.1, som følger med Windows, holder ikke. Installer med `winget install --id Microsoft.PowerShell --source winget`
@@ -54,6 +54,43 @@ Windows-scriptet krever [PowerShell 7 eller nyere](https://learn.microsoft.com/p
 
 På Windows: klon til en kort sti, for eksempel `C:\src\`, og bruk gjerne Windows Terminal.
 Bruker du WSL, klon inne i WSL-filsystemet og ikke under `/mnt/c`.
+
+### Podman
+
+Aspire prøver Docker først og Podman etterpå, så Podman virker uten oppsett når Docker ikke er installert.
+Har du begge, eller vil du være sikker, sett runtime i shell-profilen din:
+
+```bash
+export ASPIRE_CONTAINER_RUNTIME=podman
+```
+
+Et alias som `alias docker=podman` hjelper ikke.
+Aspire, scriptene og Testcontainers ser bare programmer som ligger i `PATH`.
+
+Podman-maskinen må kjøre før du starter AppHost:
+
+```bash
+podman machine start
+```
+
+Gi maskinen minst 4 GB minne, ellers blir Zitadel treg ved første oppstart:
+
+```bash
+podman machine stop
+podman machine set --memory 8192
+podman machine start
+```
+
+Integrasjonstestene bruker Testcontainers, som finner Podman via `DOCKER_HOST` eller `/var/run/docker.sock`.
+På macOS lager Podman den socketen når hjelpetjenesten `podman-mac-helper` er installert.
+Sier `bootstrap.sh` at Testcontainers ikke finner Podman, pek på socketen selv:
+
+```bash
+export DOCKER_HOST="unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')"
+```
+
+På Windows tilsvarer det `npipe://` og `podman machine inspect --format '{{.ConnectionInfo.PodmanPipe.Path}}'`.
+Det er ikke verifisert på Windows.
 
 ### Kjør hele stacken
 

@@ -31,15 +31,40 @@ if command -v dotnet >/dev/null 2>&1; then
   fi
 fi
 
-# Docker daemon
-if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
-  ok "Docker kjører ($(docker version --format '{{.Server.Version}}' 2>/dev/null))"
-  mem_bytes=$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0)
-  if [ "${mem_bytes:-0}" -gt 0 ] && [ "$mem_bytes" -lt 4000000000 ]; then
-    warn "Docker har under 4 GB minne ($((mem_bytes / 1024 / 1024)) MB). Zitadel kan bli treg ved første oppstart" "Øk minne i Docker Desktop -> Settings -> Resources"
+# Container-runtime: Docker eller Podman. Aspire og Testcontainers trenger en som svarer
+# Aspire prøver docker først, så podman. ASPIRE_CONTAINER_RUNTIME overstyrer valget, og da sjekker vi den
+runtime_responds() { command -v "$1" >/dev/null 2>&1 && "$1" info >/dev/null 2>&1; }
+runtime=""
+if [ -n "${ASPIRE_CONTAINER_RUNTIME:-}" ]; then
+  runtime="$ASPIRE_CONTAINER_RUNTIME"
+  runtime_responds "$runtime" || runtime_failed=1
+elif runtime_responds docker; then
+  runtime=docker
+elif runtime_responds podman; then
+  runtime=podman
+fi
+
+if [ -n "$runtime" ] && [ -z "${runtime_failed:-}" ]; then
+  ok "$runtime kjører ($("$runtime" version --format '{{.Server.Version}}' 2>/dev/null))"
+  if [ "$runtime" = podman ]; then
+    mem_bytes=$(podman info --format '{{.Host.MemTotal}}' 2>/dev/null || echo 0)
+    mem_hint="Øk minnet: podman machine stop && podman machine set --memory 8192 && podman machine start"
+    # Testcontainers i testene finner runtime via DOCKER_HOST eller /var/run/docker.sock
+    if [ -z "${DOCKER_HOST:-}" ] && [ ! -S /var/run/docker.sock ]; then
+      warn "Testcontainers finner ikke Podman, så integrasjonstestene feiler" "Sett DOCKER_HOST=unix://<socket>. Se «Podman» i README.md"
+    fi
+  else
+    mem_bytes=$(docker info --format '{{.MemTotal}}' 2>/dev/null || echo 0)
+    mem_hint="Øk minnet i Docker Desktop -> Settings -> Resources"
   fi
+  if [ "${mem_bytes:-0}" -gt 0 ] && [ "$mem_bytes" -lt 4000000000 ]; then
+    warn "$runtime har under 4 GB minne ($((mem_bytes / 1024 / 1024)) MB). Zitadel kan bli treg ved første oppstart" "$mem_hint"
+  fi
+elif [ -n "${runtime_failed:-}" ]; then
+  if [ "$runtime" = podman ]; then start_hint="Kjør: podman machine start"; else start_hint="Start Docker Desktop"; fi
+  fail "ASPIRE_CONTAINER_RUNTIME=$runtime, men $runtime svarer ikke" "$start_hint"
 else
-  fail "Docker daemon svarer ikke" "https://www.docker.com/products/docker-desktop/ (start Docker Desktop)"
+  fail "Verken Docker eller Podman svarer" "Installer og start Docker Desktop (https://www.docker.com/products/docker-desktop/) eller Podman (https://podman.io/docs/installation)"
 fi
 
 # Node.js 26+ og npm. Frontend kjøres med npm av AppHost

@@ -32,15 +32,42 @@ if (Has dotnet) {
     else { Warn "HTTPS-utviklersertifikatet er ikke klarert. Dashboardet gir sertifikatadvarsel" "Kjør: dotnet dev-certs https --trust" }
 }
 
-# Docker daemon
-if ((Has docker) -and (Succeeds { docker info })) {
-    Ok "Docker kjører ($(docker version --format '{{.Server.Version}}' 2>$null))"
-    $memBytes = [long](docker info --format '{{.MemTotal}}' 2>$null)
+# Container-runtime: Docker eller Podman. Aspire og Testcontainers trenger en som svarer
+# Aspire prøver docker først, så podman. ASPIRE_CONTAINER_RUNTIME overstyrer valget, og da sjekker vi den
+function RuntimeResponds($name) { return (Has $name) -and (Succeeds { & $name info }) }
+$runtime = $null
+$runtimeFailed = $false
+if ($env:ASPIRE_CONTAINER_RUNTIME) {
+    $runtime = $env:ASPIRE_CONTAINER_RUNTIME
+    $runtimeFailed = -not (RuntimeResponds $runtime)
+}
+elseif (RuntimeResponds docker) { $runtime = "docker" }
+elseif (RuntimeResponds podman) { $runtime = "podman" }
+
+if ($runtime -and -not $runtimeFailed) {
+    Ok "$runtime kjører ($(& $runtime version --format '{{.Server.Version}}' 2>$null))"
+    if ($runtime -eq "podman") {
+        $memBytes = [long](podman info --format '{{.Host.MemTotal}}' 2>$null)
+        $memHint = "Øk minnet: podman machine stop; podman machine set --memory 8192; podman machine start"
+        # Testcontainers i testene finner runtime via DOCKER_HOST eller Docker-pipen. Podman på Windows lager pipen bare med Docker-kompatibilitet slått på
+        $dockerEndpoint = if ($IsWindows) { '\\.\pipe\docker_engine' } else { '/var/run/docker.sock' }
+        if (-not $env:DOCKER_HOST -and -not (Test-Path $dockerEndpoint)) {
+            Warn "Testcontainers finner ikke Podman, så integrasjonstestene feiler" "Sett DOCKER_HOST. Se «Podman» i README.md"
+        }
+    }
+    else {
+        $memBytes = [long](docker info --format '{{.MemTotal}}' 2>$null)
+        $memHint = "Øk minnet i Docker Desktop -> Settings -> Resources"
+    }
     if ($memBytes -gt 0 -and $memBytes -lt 4000000000) {
-        Warn "Docker har under 4 GB minne ($([int]($memBytes / 1MB)) MB). Zitadel kan bli treg ved første oppstart" "Øk minne i Docker Desktop -> Settings -> Resources"
+        Warn "$runtime har under 4 GB minne ($([int]($memBytes / 1MB)) MB). Zitadel kan bli treg ved første oppstart" $memHint
     }
 }
-else { Fail "Docker daemon svarer ikke" "https://www.docker.com/products/docker-desktop/ (start Docker Desktop)" }
+elseif ($runtimeFailed) {
+    $startHint = if ($runtime -eq "podman") { "Kjør: podman machine start" } else { "Start Docker Desktop" }
+    Fail "ASPIRE_CONTAINER_RUNTIME=$runtime, men $runtime svarer ikke" $startHint
+}
+else { Fail "Verken Docker eller Podman svarer" "Installer og start Docker Desktop (https://www.docker.com/products/docker-desktop/) eller Podman (https://podman.io/docs/installation)" }
 
 # Node.js 26+ og npm. Frontend kjøres med npm av AppHost
 $nodeMajor = if (Has node) { [int](node -p 'process.versions.node.split(".")[0]' 2>$null) } else { 0 }
