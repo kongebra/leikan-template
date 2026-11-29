@@ -37,11 +37,11 @@ var zitadel = builder.AddZitadel("zitadel", zitadelDb, postgresPassword, zitadel
 
 // DbMigrator kjøres automatisk ved oppstart, etter at PostgreSQL er klar.
 // Kjører migrasjoner og legger inn demodata hvis databasen er tom. API venter til den er ferdig.
-var migrator = builder.AddProject<Projects.TronderLeikan_DbMigrator>("migrator")
+var migrator = builder.AddDotnetProject("migrator", "../TronderLeikan.DbMigrator/TronderLeikan.DbMigrator.csproj")
     .WithReference(tronderleikanDb)
     .WaitFor(tronderleikanDb);
 
-var api = builder.AddProject<Projects.TronderLeikan_API>("api")
+var api = builder.AddDotnetProject("api", "../TronderLeikan.API/TronderLeikan.API.csproj")
     .WithReference(tronderleikanDb)
     // Eksponerer Zitadel-endepunktet som services__zitadel-proxy__http__0
     .WithReference(zitadel.GetEndpoint("http"))
