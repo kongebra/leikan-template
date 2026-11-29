@@ -3,7 +3,7 @@
 Oppgavene til workshopen. Se [WORKSHOP.md](../WORKSHOP.md) for hvordan de brukes.
 
 > **Hensikt**
-> Velg én av de nummererte storyene i første modul, og ta den med deg gjennom begge dagene.
+> Velg én av de nummererte storyene i `AGENTS.md`-modulen, og ta den med deg gjennom resten av workshopen.
 > Overskriftene over storyene er temaer som hjelper deg å velge.
 > Storyene er skrevet slik en produkteier bestiller: kort, i brukerens språk, uten teknisk løsning.
 > Åpenheten er med vilje.

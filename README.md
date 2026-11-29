@@ -23,7 +23,7 @@ Domenet er beskrevet i [docs/TRONDER_LEIKAN.md](docs/TRONDER_LEIKAN.md).
 | Database | PostgreSQL |
 | Identity | Zitadel v4 |
 | Orkestrering | .NET Aspire |
-| Pakkehåndtering (frontend) | npm (Node.js 24+) |
+| Pakkehåndtering (frontend) | npm (Node.js 26+) |
 
 ---
 
@@ -33,7 +33,7 @@ Domenet er beskrevet i [docs/TRONDER_LEIKAN.md](docs/TRONDER_LEIKAN.md).
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) (PostgreSQL og Zitadel kjører i containere)
-- [Node.js 24 eller nyere](https://nodejs.org/en/download) med npm (frontend)
+- [Node.js 26 eller nyere](https://nodejs.org/en/download) med npm (frontend)
 - [Git](https://git-scm.com/downloads)
 - [PowerShell 7 eller nyere](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows) på Windows. Windows PowerShell 5.1, som følger med Windows, holder ikke. Installer med `winget install --id Microsoft.PowerShell --source winget`
 - [GitHub CLI](https://cli.github.com/) er anbefalt til issues og PR-er, men GitHub MCP eller nettleseren fungerer også
@@ -64,11 +64,11 @@ aspire run                                       # med Aspire CLI
 
 Aspire starter opp og orkestrerer:
 
-1. **PostgreSQL** — database for TrønderLeikan og Zitadel
-2. **Zitadel** — identitetsleverandør (api, login-UI og Traefik-proxy på port 8080)
-3. **DbMigrator** — kjører EF Core-migrasjoner og legger inn demodata hvis databasen er tom
-4. **API** — venter til migrasjoner er fullført
-5. **Frontend** — Next.js via npm. Aspire velger en ledig port, adressen står på `frontend` i dashboardet
+1. **PostgreSQL** - database for TrønderLeikan og Zitadel
+2. **Zitadel** - identitetsleverandør (api, login-UI og Traefik-proxy på port 8080)
+3. **DbMigrator** - kjører EF Core-migrasjoner og legger inn demodata hvis databasen er tom
+4. **API** - venter til migrasjoner er fullført
+5. **Frontend** - Next.js via npm. Aspire velger en ledig port, adressen står på `frontend` i dashboardet
 
 Første oppstart tar 2-5 minutter fordi containere lastes ned og Zitadel initialiseres.
 Aspire Dashboard åpnes automatisk og viser logger, helse og traces for alle tjenester.

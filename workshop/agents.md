@@ -1,0 +1,71 @@
+# `AGENTS.md`
+
+**Mål:** du forstår storyen din og domenet rundt den, og en fersk agent klarer seg i repoet uten at du må forklare det.
+
+Tenk deg at det er første dag på et nytt prosjekt.
+Du kjenner ikke kodebasen, kanskje ikke domenet, og kanskje ikke verktøyet heller.
+`/init` skriver et utkast, og du er redaktøren.
+Agenten lærer deg domenet, og fila vokser mens du lærer.
+
+**Start**
+
+1. Start en fersk sesjon og kjør `/init`.
+   Gi fila navnet `AGENTS.md` (`mv CLAUDE.md AGENTS.md`), og commit den urørt.
+   Da viser `git diff` senere hva du har endret.
+2. Les hver linje og spør: trenger vi dette?
+   Kutt det agenten finner selv, som mappestrukturen.
+3. Velg en story fra [docs/backlog.md](../docs/backlog.md).
+   Den tar du med deg resten av workshopen.
+   La agenten lære deg domenet og vise hvor storyen treffer koden.
+   Ikke bygg ennå, det gjør vi i [`PLAN.md`](plan.md).
+4. Legg inn det du måtte forklare agenten, og det den brukte lang tid på å finne.
+   Start en fersk sesjon og spør om noe i storyen din.
+   Klarer agenten seg?
+
+**Utforsk**
+
+- For hver linje: gjør agenten feil uten den?
+  Hvis ikke, kutt den.
+- Hold fila under omtrent 100 linjer.
+  Det er vårt eget mål.
+  Anthropic anbefaler under 200.
+- Repoet har allerede en `AGENTS.md` i `src/frontend`, som lastes når agenten leser filer der.
+  Det som står der, trenger ikke stå i rota.
+- Mye som bare gjelder én del av repoet, kan ligge i en egen `AGENTS.md` i den mappa.
+  Claude Code, opencode og Copilot CLI laster den når de leser filer der.
+  Codex og pi laster den bare hvis du starter agenten i mappa.
+- Pek til detaljer i stedet for å lime dem inn, for eksempel «Detaljer om migrasjoner: docs/migrations.md».
+  En `@`-import lastes alltid, en vanlig sti leses bare ved behov.
+
+Claude Code leser `AGENTS.md` direkte fra versjon 2.1.281, så lenge det ikke finnes noen `CLAUDE.md` eller `CLAUDE.local.md` i prosjektet.
+Derfor gir du `/init`-fila nytt navn i stedet for å beholde den.
+Eldre versjoner trenger en `CLAUDE.md` med én linje: `@AGENTS.md`.
+
+Når konteksten er forgiftet, gjentar agenten feil du har rettet, følger noe du limte inn i stedet for kodebasen, eller glemmer krav fra tidlig i sesjonen.
+Bruk `/clear` for en ny oppgave eller en forgiftet kontekst.
+Bruk `/compact` når du fortsatt jobber med samme oppgave, men konteksten er full.
+
+Noter prompter du skriver flere ganger.
+Du trenger dem i [`SKILL.md`](skill.md).
+
+**Ferdig tidlig**
+
+- Hjelp sidemann, særlig den som er ny i verktøyet.
+- Kjør `/init` med Sonnet 5 i en fersk klone av templaten, så den ikke ser fila di.
+  Sammenlign med det Opus 5.5 lagde.
+- Flytt det som gjelder alle prosjektene dine til din personlige instruksfil.
+  Har du en fra før, gjør den bedre.
+- Sammenlign din `git diff` mot `/init`-commiten med naboens.
+- Kjør `/context` og `/memory` før og etter.
+  Stemmer det med det du trodde?
+- Legg regler for én del av repoet i `.claude/rules/` med `paths:`.
+- Se hva auto memory har skrevet om deg.
+- Jobber du i store repoer: les [Claude Code i store kodebaser](https://code.claude.com/docs/en/large-codebases).
+
+**Ferdig når:** `AGENTS.md` er committet, under omtrent 100 linjer, og du kan forklare storyen din.
+
+**Recap:**
+
+1. Hva kuttet du fra `/init`, og hvorfor?
+2. Hva lærte agenten deg om domenet som du la inn i fila?
+3. Hva gjør du første dag på et nytt prosjekt?
