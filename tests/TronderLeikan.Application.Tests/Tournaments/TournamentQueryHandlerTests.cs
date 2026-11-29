@@ -59,4 +59,31 @@ public sealed class TournamentQueryHandlerTests
         Assert.Equal(1, ola.Rank);
         Assert.Equal(2, kari.Rank);
     }
+
+    [Fact]
+    public async Task GetScoreboard_SlettetPerson_GirIkkeHullIPlasseringene()
+    {
+        await using var db = TestAppDbContext.Create();
+        var tournament = Tournament.Create("NM", "nm");
+        db.Tournaments.Add(tournament);
+        var ola = Person.Create("Ola", "Nordmann");
+        var kari = Person.Create("Kari", "Traa");
+        var slettet = Guid.NewGuid(); // finnes ikke i Persons, som etter en sletting
+        db.Persons.AddRange(ola, kari);
+        // Den slettede personen vinner, Ola blir nummer to og Kari nummer tre
+        var game = Game.Create("Spill 1", tournament.Id);
+        game.AddParticipant(slettet);
+        game.AddParticipant(ola.Id);
+        game.AddParticipant(kari.Id);
+        game.Complete([slettet], [ola.Id], [kari.Id]);
+        db.Games.Add(game);
+        await db.SaveChangesAsync();
+
+        var result = await new GetScoreboardQueryHandler(db).Handle(new GetScoreboardQuery(tournament.Id));
+
+        Assert.True(result.IsSuccess);
+        Assert.Equal(2, result.Value!.Length);
+        Assert.Equal(1, result.Value!.Single(e => e.PersonId == ola.Id).Rank);
+        Assert.Equal(2, result.Value!.Single(e => e.PersonId == kari.Id).Rank);
+    }
 }

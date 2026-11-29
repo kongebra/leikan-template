@@ -23,6 +23,22 @@ public sealed class SimracingHandlerTests
     }
 
     [Fact]
+    public async Task RegisterSimracingResult_LeggerPersonenTilSomDeltaker()
+    {
+        await using var db = TestAppDbContext.Create();
+        var game = Game.Create("F1 Race", Guid.NewGuid(), GameType.Simracing);
+        var person = Person.Create("Ola", "Nordmann");
+        db.Games.Add(game);
+        db.Persons.Add(person);
+        await db.SaveChangesAsync();
+
+        await new RegisterSimracingResultCommandHandler(db).Handle(new RegisterSimracingResultCommand(game.Id, person.Id, 93500L));
+
+        var lagret = await db.Games.FindAsync(game.Id);
+        Assert.Contains(person.Id, lagret!.Participants);
+    }
+
+    [Fact]
     public async Task CompleteSimracingGame_BeregnerPlasseringerFraRacetider()
     {
         await using var db = TestAppDbContext.Create();

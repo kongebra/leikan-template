@@ -45,7 +45,8 @@ Endringen trenger ingen databaseendring.
    Bruk to turneringer, og sjekk antall spill og poeng per turnering.
    Se testen feile.
 4. Lag `Persons/Queries/GetPersonDeletionImpact/` med query, handler og response.
-   Regn poeng med `GetScoreboardQuery` for hver turnering personen er med i, så poengreglene bare finnes ett sted.
+   Hent spillene og poengreglene til hver turnering personen er med i, og regn poeng med `PointCalculator`, så poengreglene bare finnes ett sted.
+   Handleren kaller ikke `GetScoreboardQuery`, for ingen handler bruker `ISender`.
 5. Legg til endepunktet i `PersonsController`.
 6. Skriv API-tester i `PersonsApiTests` for `409` og for `deletion-impact`.
 

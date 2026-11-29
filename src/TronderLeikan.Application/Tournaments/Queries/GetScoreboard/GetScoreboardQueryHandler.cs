@@ -3,6 +3,7 @@ using TronderLeikan.Application.Common.Errors;
 using TronderLeikan.Application.Common.Interfaces;
 using TronderLeikan.Application.Common.Results;
 using TronderLeikan.Application.Tournaments.Responses;
+using TronderLeikan.Domain.Tournaments;
 
 namespace TronderLeikan.Application.Tournaments.Queries.GetScoreboard;
 
@@ -29,49 +30,21 @@ public sealed class GetScoreboardQueryHandler(IAppDbContext db)
             .Where(p => allPersonIds.Contains(p.Id))
             .ToDictionaryAsync(p => p.Id, ct);
 
-        // Akkumuler poeng per person
-        var points = new Dictionary<Guid, int>();
+        var points = PointCalculator.Calculate(games, rules);
 
-        foreach (var game in games)
-        {
-            // Deltakere får deltakerpoeng
-            foreach (var personId in game.Participants)
-                points[personId] = points.GetValueOrDefault(personId) + rules.Participation;
-
-            // Arrangører — deltakelse avhenger av IsOrganizersParticipating
-            foreach (var personId in game.Organizers)
-            {
-                if (game.IsOrganizersParticipating)
-                    points[personId] = points.GetValueOrDefault(personId) + rules.OrganizedWithParticipation + rules.Participation;
-                else
-                    points[personId] = points.GetValueOrDefault(personId) + rules.OrganizedWithoutParticipation;
-            }
-
-            // Tilskuere
-            foreach (var personId in game.Spectators)
-                points[personId] = points.GetValueOrDefault(personId) + rules.Spectator;
-
-            // Plasseringer er additive oppå deltakerpoeng
-            foreach (var personId in game.FirstPlace)
-                points[personId] = points.GetValueOrDefault(personId) + rules.FirstPlace;
-            foreach (var personId in game.SecondPlace)
-                points[personId] = points.GetValueOrDefault(personId) + rules.SecondPlace;
-            foreach (var personId in game.ThirdPlace)
-                points[personId] = points.GetValueOrDefault(personId) + rules.ThirdPlace;
-        }
-
-        // Sorter synkende, beregn rank med ties
-        var sorted = points.OrderByDescending(kv => kv.Value).ToList();
+        // Sorter synkende og beregn rank med ties, bare over personene som vises
+        var sorted = points.Values
+            .Where(p => persons.ContainsKey(p.PersonId))
+            .OrderByDescending(p => p.Total)
+            .ToList();
         var entries = new List<ScoreboardEntryResponse>();
         var rank = 1;
         for (var i = 0; i < sorted.Count; i++)
         {
-            if (i > 0 && sorted[i].Value < sorted[i - 1].Value)
+            if (i > 0 && sorted[i].Total < sorted[i - 1].Total)
                 rank = i + 1;
-            var personId = sorted[i].Key;
-            if (!persons.TryGetValue(personId, out var person))
-                continue;
-            entries.Add(new ScoreboardEntryResponse(personId, person.FirstName, person.LastName, sorted[i].Value, rank));
+            var person = persons[sorted[i].PersonId];
+            entries.Add(new ScoreboardEntryResponse(person.Id, person.FirstName, person.LastName, sorted[i].Total, rank));
         }
 
         return entries.ToArray();

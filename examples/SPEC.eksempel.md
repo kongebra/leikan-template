@@ -9,8 +9,7 @@ Det kommer ingen bekreftelse, og ingenting sier hva personen har vært med på.
 
 Et spill lagrer personene som en liste med ID-er.
 Når personen slettes, blir ID-ene liggende igjen i spillene.
-Scoreboardet hopper over personer det ikke finner, men regner dem fortsatt med når plasseringene settes.
-En slettet person kan derfor gi hull i plasseringene, og poengene personen tjente blir borte uten spor.
+Scoreboardet hopper over personer det ikke finner, så poengene personen tjente blir borte uten spor.
 
 Produkteieren vil ikke kunne ødelegge en turnering med ett uforsiktig klikk.
 
@@ -30,7 +29,6 @@ Produkteieren vil ikke kunne ødelegge en turnering med ett uforsiktig klikk.
 - Å arkivere eller deaktivere personer i stedet for å slette dem.
 - Å slå sammen to personer. Det er story 15.
 - Å rydde ID-er som allerede ligger igjen etter tidligere slettinger.
-- Å rette hullene i plasseringene på scoreboardet. Det er en egen feil.
 - Tilgangskontroll på API-et. Det er story 18.
 
 ## Åpne spørsmål

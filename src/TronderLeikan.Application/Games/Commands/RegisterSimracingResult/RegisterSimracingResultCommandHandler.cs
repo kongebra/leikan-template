@@ -14,6 +14,8 @@ public sealed class RegisterSimracingResultCommandHandler(IAppDbContext db)
         if (game is null) return GameErrors.NotFound;
         if (game.IsDone) return GameErrors.AlreadyCompleted;
         var result = SimracingResult.Register(command.GameId, command.PersonId, command.RaceTimeMs);
+        // Racere er deltakere, så de får deltakerpoeng uten et ekstra kall
+        game.AddParticipant(command.PersonId);
         db.SimracingResults.Add(result);
         await db.SaveChangesAsync(ct);
         return result.Id;
