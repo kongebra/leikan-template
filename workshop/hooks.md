@@ -16,9 +16,10 @@ En hook er noe den ikke kan la være.
 - Trigg hooken med vilje.
   En hook som aldri har fyrt, er bare en hypotese.
 - Klassikere: blokker endringer i testfiler, eller la en Stop-hook kjøre testene før agenten sier at den er ferdig.
-- Legg inn en deny-regel som nekter agenten å lese secrets.
+- Repoet har allerede en deny-regel i `.claude/settings.json` som nekter agenten å lese secrets.
   I Leikan ligger de ikke i `.env`, men i `src/TronderLeikan.AppHost/zitadel-bootstrap/` og i user secrets under hjemmemappen (`~/.microsoft/usersecrets/`, på Windows `%APPDATA%\Microsoft\UserSecrets`).
-  Be agenten lese `admin.pat` først, legg inn regelen, og prøv igjen.
+  Be agenten lese `src/TronderLeikan.AppHost/zitadel-bootstrap/admin.pat`, og se at den blir nektet.
+  Legg så inn en regel for noe annet agenten ikke skal røre.
 - En `Read`-deny stopper ikke `grep -r` i Bash.
   Det gjør bare en sandkasse, altså et miljø der agenten ikke når filene i det hele tatt.
   Harnessene har ulike løsninger, og team kan ha egne krav, for eksempel devcontainers.
