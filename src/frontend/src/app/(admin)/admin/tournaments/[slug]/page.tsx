@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { API_BASE } from "@/lib/api";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { updatePointRulesAction, createGameAction } from "./actions";
@@ -29,7 +30,6 @@ type GameSummaryResponse = {
 };
 
 // API-basis-URL — hentes fra miljøvariabel, kun tilgjengelig server-side
-const API_BASE = process.env.API_BASE_URL ?? "http://localhost:5000";
 
 // Henter turnering med detaljer fra backend på slug — returnerer null ved feil
 async function getTournament(

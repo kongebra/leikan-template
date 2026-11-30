@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { API_BASE } from "@/lib/api";
 import Link from "next/link";
 
 // Datamodell for turnering — tilsvarer API-respons fra /api/v1/tournaments
@@ -13,7 +14,7 @@ type TournamentSummaryResponse = {
 async function getTournaments(): Promise<TournamentSummaryResponse[]> {
   try {
     const res = await fetch(
-      `${process.env.API_BASE_URL ?? "http://localhost:5000"}/api/v1/tournaments`,
+      `${API_BASE}/api/v1/tournaments`,
       { cache: "no-store" }
     );
     if (!res.ok) return [];

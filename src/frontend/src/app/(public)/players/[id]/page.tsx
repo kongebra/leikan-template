@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { API_BASE } from "@/lib/api";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -17,7 +18,7 @@ async function getPersonById(
 ): Promise<PersonDetailResponse | null> {
   try {
     const res = await fetch(
-      `${process.env.API_BASE_URL ?? "http://localhost:5000"}/api/v1/persons/${id}`,
+      `${API_BASE}/api/v1/persons/${id}`,
       { cache: "no-store" }
     );
     if (!res.ok) return null;

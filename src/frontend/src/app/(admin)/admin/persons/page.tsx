@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { API_BASE } from "@/lib/api";
 import { createPersonAction, deletePersonAction } from "./actions";
 
 // Datamodell for spilleroversikt — tilsvarer API-respons fra /api/v1/persons
@@ -11,7 +12,6 @@ type PersonSummaryResponse = {
 };
 
 // API-basis-URL — hentes fra miljøvariabel, kun tilgjengelig server-side
-const API_BASE = process.env.API_BASE_URL ?? "http://localhost:5000";
 
 // Henter alle spillere fra backend — returnerer tom liste ved feil slik at siden alltid rendres
 async function getPersons(): Promise<PersonSummaryResponse[]> {

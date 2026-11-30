@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { API_BASE } from "@/lib/api";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -32,7 +33,7 @@ type PersonSummaryResponse = {
 async function getGame(id: string): Promise<GameDetailResponse | null> {
   try {
     const res = await fetch(
-      `${process.env.API_BASE_URL ?? "http://localhost:5000"}/api/v1/games/${id}`,
+      `${API_BASE}/api/v1/games/${id}`,
       { cache: "no-store" }
     );
     if (!res.ok) return null;
@@ -46,7 +47,7 @@ async function getGame(id: string): Promise<GameDetailResponse | null> {
 async function getPerson(id: string): Promise<PersonSummaryResponse | null> {
   try {
     const res = await fetch(
-      `${process.env.API_BASE_URL ?? "http://localhost:5000"}/api/v1/persons/${id}`,
+      `${API_BASE}/api/v1/persons/${id}`,
       { cache: "no-store" }
     );
     if (!res.ok) return null;

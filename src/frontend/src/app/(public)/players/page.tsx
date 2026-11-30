@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { API_BASE } from "@/lib/api";
 import Link from "next/link";
 
 // Datamodell for spilleroversikt — tilsvarer API-respons fra /api/v1/persons
@@ -15,7 +16,7 @@ type PersonSummaryResponse = {
 async function getPersons(): Promise<PersonSummaryResponse[]> {
   try {
     const res = await fetch(
-      `${process.env.API_BASE_URL ?? "http://localhost:5000"}/api/v1/persons`,
+      `${API_BASE}/api/v1/persons`,
       { cache: "no-store" }
     );
     if (!res.ok) return [];

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { API_BASE } from "@/lib/api";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
@@ -33,7 +34,7 @@ async function getTournamentBySlug(
 ): Promise<TournamentDetailResponse | null> {
   try {
     const res = await fetch(
-      `${process.env.API_BASE_URL ?? "http://localhost:5000"}/api/v1/tournaments/${slug}`,
+      `${API_BASE}/api/v1/tournaments/${slug}`,
       { cache: "no-store" }
     );
     if (!res.ok) return null;
@@ -49,7 +50,7 @@ async function getScoreboard(
 ): Promise<ScoreboardEntryResponse[]> {
   try {
     const res = await fetch(
-      `${process.env.API_BASE_URL ?? "http://localhost:5000"}/api/v1/tournaments/${id}/scoreboard`,
+      `${API_BASE}/api/v1/tournaments/${id}/scoreboard`,
       { cache: "no-store" }
     );
     if (!res.ok) return [];
