@@ -51,10 +51,8 @@ Du kan gjøre formatet til en skill, se [`SKILL.md`](skill.md).
 **Start**
 
 Be hovedagenten starte subagenter som reviewer endringene dine i fersk kontekst, én per review-profil, før du lager PR.
-Skriv hand-offen selv: målet, profilen, hvilke filer den skal se på, hva som allerede er bestemt, og nøyaktig hva du vil ha tilbake.
-Subagenten vet ingenting om samtalen din.
-Claude Code kan også velge en fork, som arver hele samtalen og hovedmodellen.
-Skriv «ikke fork, bruk en fersk subagent» i hand-offen.
+Skriv hand-offen selv, se [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subagent).
+Ta med review-profilen og diffen den skal se på.
 
 Følg opp funnene.
 Lag så PR med formatet over, og åpne den som draft.

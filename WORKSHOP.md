@@ -119,6 +119,31 @@ Oppgavene er bevisst åpne.
 Den som limer inn en story og trykker enter lærer ingenting.
 Tolk, utforsk koden og gi agenten kontekst, gjerne sammen med andre.
 
+## Hand-off til en subagent
+
+Spec review, `PLAN.md` og `SUBAGENTS.md` lar agenten starte subagenter.
+En subagent starter med fersk kontekst og vet ingenting om samtalen din.
+Den vet bare det som står i hand-offen, og bare svaret kommer tilbake.
+
+Skriv hand-offen selv, og ta med:
+
+- målet, altså hva som skal være sant etterpå
+- hvilke filer den skal lese, og hvilke den ikke skal røre
+- hva som allerede er bestemt
+- nøyaktig hva du vil ha tilbake
+- hvordan den sjekker at den er ferdig
+
+Hver modul har en mal som passer oppgaven.
+
+**Ikke fork.**
+Claude Code kan velge en fork i stedet for en fersk subagent.
+En fork arver hele samtalen og hovedmodellen, så den ser alt du har sagt og har de samme blindsonene som deg.
+Skriv «ikke fork, bruk en fersk subagent» i hand-offen.
+
+**Worktrees ser ikke `SPEC.md` og `PLAN.md`.**
+Git ignorerer dem, så en subagent som jobber i en worktree, finner dem ikke.
+Kopier filene inn i worktreen, eller lim innholdet inn i hand-offen.
+
 ## Andre harnesser
 
 Prinsippene er de samme.

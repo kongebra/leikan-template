@@ -40,20 +40,12 @@ Et eksempel i dette repoet: én slice for API-et i `src/TronderLeikan.API` og é
 
 ## Hand-off til implementer
 
-Subagenten som implementerer, vet ingenting om samtalen din.
-Skriv hand-offen selv:
+Reglene står i [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subagent).
+For en implementer betyr det i tillegg:
 
-- målet
-- stien til `SPEC.md` og `PLAN.md`
+- stien til `SPEC.md` og `PLAN.md`, eller innholdet hvis den jobber i en worktree
 - hvilken slice den eier, og hvilke filer den ikke skal røre
-- hva som allerede er bestemt
-- nøyaktig hva du vil ha tilbake: endrede filer og sjekken den kjørte
-
-Claude Code kan velge en fork, som arver hele samtalen og hovedmodellen.
-Skriv «ikke fork, bruk en fersk subagent» i hand-offen.
-
-Jobber subagenten i en worktree, ser den ikke `SPEC.md` og `PLAN.md`, fordi git ignorerer dem.
-Kopier filene inn i worktreen, eller lim innholdet inn i hand-offen.
+- at du vil ha tilbake endrede filer og sjekken den kjørte
 
 ## Oppgave
 

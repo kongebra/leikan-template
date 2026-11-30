@@ -79,8 +79,8 @@ EGM er strengere: spec er ferdig først etter to rene runder på rad, og taket e
 
 ## Hand-off til en goldfish
 
-Subagenten vet ingenting om samtalen din.
-Skriv hand-offen slik:
+Reglene står i [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subagent).
+For en goldfish kan hand-offen se slik ut:
 
 ```
 Du er en goldfish-reviewer med ståsted: <ståsted og hva du ser etter>.
@@ -94,9 +94,7 @@ Major eller Nit), hvor i specen det gjelder, hva problemet er, og et forslag.
 Ikke skriv om specen. Ikke endre kode.
 ```
 
-Claude Code kan også velge en fork, som arver hele samtalen og hovedmodellen.
-Da er den ikke lenger en goldfish.
-Skriv «ikke fork, bruk en fersk subagent» i hand-offen.
+En fork arver samtalen, og da er den ikke lenger en goldfish.
 
 ## Oppgave
 
