@@ -1,5 +1,4 @@
 using TronderLeikan.Domain.Common;
-using TronderLeikan.Domain.Games.Events;
 
 namespace TronderLeikan.Domain.Games;
 
@@ -15,19 +14,13 @@ public sealed class SimracingResult : Entity
     // Racetid i millisekunder
     public long RaceTimeMs { get; private set; }
 
-    // Registrerer en ny simracing-tid og hever domenehendelse
-    public static SimracingResult Register(Guid gameId, Guid personId, long raceTimeMs)
-    {
-        var result = new SimracingResult
+    // Registrerer en ny simracing-tid
+    public static SimracingResult Register(Guid gameId, Guid personId, long raceTimeMs) =>
+        new()
         {
             Id = Guid.NewGuid(),
             GameId = gameId,
             PersonId = personId,
             RaceTimeMs = raceTimeMs
         };
-
-        result.AddDomainEvent(new SimracingResultRegisteredEvent(gameId, personId));
-
-        return result;
-    }
 }

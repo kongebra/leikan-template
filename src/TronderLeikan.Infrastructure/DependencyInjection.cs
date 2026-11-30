@@ -12,10 +12,8 @@ public static class DependencyInjection
         this IServiceCollection services,
         string connectionString)
     {
-        // Registrer IDateTimeProvider først — brukes av AppDbContext
         services.AddSingleton<IDateTimeProvider, SystemDateTimeProvider>();
         services.AddSingleton<IImageProcessor, SkiaImageProcessor>();
-        services.AddSingleton<IMessagePublisher, InMemoryMessagePublisher>();
 
         services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(connectionString));
@@ -23,8 +21,6 @@ public static class DependencyInjection
         // Application bruker IAppDbContext — aldri AppDbContext direkte
         services.AddScoped<IAppDbContext>(sp =>
             sp.GetRequiredService<AppDbContext>());
-
-        services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
 
         return services;
     }

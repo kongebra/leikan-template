@@ -1,6 +1,5 @@
 using AwesomeAssertions;
 using TronderLeikan.Domain.Games;
-using TronderLeikan.Domain.Games.Events;
 
 namespace TronderLeikan.Domain.Tests.Games;
 
@@ -106,17 +105,6 @@ public class GameTests
         game.ThirdPlace.Should().ContainSingle().Which.Should().Be(charlie);
     }
 
-    [Fact]
-    public void Complete_RaiserGameCompletedEvent()
-    {
-        var game = Game.Create("Kubb", Guid.NewGuid());
-
-        game.Complete(firstPlace: [], secondPlace: [], thirdPlace: []);
-
-        game.DomainEvents.Should().ContainSingle()
-            .Which.Should().BeOfType<GameCompletedEvent>()
-            .Which.GameId.Should().Be(game.Id);
-    }
 
     [Fact]
     public void Complete_SupportsTies()

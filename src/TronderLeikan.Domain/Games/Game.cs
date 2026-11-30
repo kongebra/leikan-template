@@ -1,5 +1,4 @@
 using TronderLeikan.Domain.Common;
-using TronderLeikan.Domain.Games.Events;
 
 namespace TronderLeikan.Domain.Games;
 
@@ -71,7 +70,6 @@ public sealed class Game : Entity
         _thirdPlace.AddRange(thirdPlace);
 
         IsDone = true;
-        AddDomainEvent(new GameCompletedEvent(Id));
     }
 
     public void UpdateName(string name) => Name = name;

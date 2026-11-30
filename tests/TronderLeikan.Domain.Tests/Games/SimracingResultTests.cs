@@ -1,6 +1,5 @@
 using AwesomeAssertions;
 using TronderLeikan.Domain.Games;
-using TronderLeikan.Domain.Games.Events;
 
 namespace TronderLeikan.Domain.Tests.Games;
 
@@ -20,16 +19,4 @@ public class SimracingResultTests
         result.RaceTimeMs.Should().Be(92_543);
     }
 
-    [Fact]
-    public void Register_RaiserSimracingResultRegisteredEvent()
-    {
-        var gameId = Guid.NewGuid();
-        var personId = Guid.NewGuid();
-
-        var result = SimracingResult.Register(gameId, personId, raceTimeMs: 88_000);
-
-        result.DomainEvents.Should().ContainSingle()
-            .Which.Should().BeOfType<SimracingResultRegisteredEvent>()
-            .Which.GameId.Should().Be(gameId);
-    }
 }

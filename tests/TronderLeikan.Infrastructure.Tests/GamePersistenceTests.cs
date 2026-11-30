@@ -28,8 +28,7 @@ public sealed class GamePersistenceTests : IAsyncLifetime
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseNpgsql(_postgres.GetConnectionString())
             .Options;
-        // Stub for testformål — IDateTimeProvider trengs for SaveChangesAsync
-        return new AppDbContext(options, new TronderLeikan.Infrastructure.Services.SystemDateTimeProvider());
+        return new AppDbContext(options);
     }
 
     [Fact]
