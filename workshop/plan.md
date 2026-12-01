@@ -55,11 +55,14 @@ For en implementer betyr det i tillegg:
    Be agenten lese `SPEC.md`, utforske koden og foreslå en plan: stegene på filnivå, i rekkefølge, med sjekken som viser at hvert steg virker.
    Ikke godkjenn planen før du faktisk er enig i den.
 2. Be agenten lagre planen som `PLAN.md` i rota.
-   Les den som implementer: må noe gjettes?
-3. Gi planen til en subagent som implementerer, med en hand-off som over.
+3. La en goldfish med persona implementation readiness lese planen før noen bygger, se [personas](spec-review.md#personas).
+   Den spør om en implementer kan bygge uten å ta designvalg selv.
+   Bruk samme hand-off som i spec review, men på `PLAN.md`, og la den lese koden.
+   Rett planen, eller avvis funnene med begrunnelse.
+4. Gi planen til en subagent som implementerer, med en hand-off som over.
    Første slice bygges med test først.
    Har planen bare én slice, er det den hele planen.
-4. Kjør AppHost i en egen terminal mens agenten jobber, så du kan se resultatet underveis.
+5. Kjør AppHost i en egen terminal mens agenten jobber, så du kan se resultatet underveis.
 
 Hvor mye du styrer underveis, er opp til deg.
 Det kommer til å variere, og det er noe av det vi snakker om i recap.
@@ -93,7 +96,7 @@ Det kommer til å variere, og det er noe av det vi snakker om i recap.
 - Kjør `/context` etter utforskningen.
   Hvor mye kostet det å lese seg opp?
 
-**Ferdig når:** hele planen bygger, eller første slice hvis planen har flere, sjekken fra planen er kjørt, og du kan forklare forskjellen på spec og plan.
+**Ferdig når:** en goldfish har lest `PLAN.md`, hele planen bygger, eller første slice hvis planen har flere, sjekken fra planen er kjørt, og du kan forklare forskjellen på spec og plan.
 
 **Recap:**
 

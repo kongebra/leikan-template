@@ -20,7 +20,7 @@ Spec review bruker Elephant Goldfish Model (EGM):
 
 - **Elephant:** økta med full kontekst.
   Den har intervjuet deg og skrevet specen.
-- **Goldfish:** ferske subagenter som bare leser specen og den ekte koden.
+- **Goldfish:** ferske subagenter som bare leser specen, og noen av dem den ekte koden.
   De har ikke samtalen, og derfor ingen bias fra den.
 - **Du:** tar avgjørelsene og godkjenner specen før noen implementerer.
   Agenten godkjenner ikke sin egen spec.
@@ -34,22 +34,37 @@ Den vet ingenting om samtalen din, så hand-offen må stå på egne ben.
 Kilde: [egm.dev](https://egm.dev/) og [github.com/google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model).
 Prosjektet har Apache 2.0-lisens og er «not an officially supported Google product».
 
-## Ståsteder
+## Personas
 
-Hver goldfish får ett ståsted.
+Hver goldfish får én persona: en rolle som leter etter én type feil.
+Samme spec gir helt forskjellige funn fra hver persona.
+
 EGM har disse reviewer-personaene:
 
-| Ståsted | Spør om |
-|---|---|
-| Zoom-out | Skeptisk arkitekt. Trengs dette (YAGNI)? Finnes det noe vi kan gjenbruke? |
-| Comprehension | Naiv leser. Hvilke begreper er ikke definert? |
-| Design critic | Arkitektur og risiko. |
-| Implementation readiness | Pragmatisk tech lead. Kan noen bygge dette uten å gjette? |
-| Structural | Struktur i dokumentet. |
-| Style | Språk og stil. |
+| Persona | Leser | Spør om |
+|---|---|---|
+| Zoom-out | specen og koden | Skeptisk arkitekt. Trengs dette (YAGNI)? Finnes det noe vi kan gjenbruke? |
+| Comprehension | bare specen | Naiv leser. Hvilke begreper er ikke definert? Forstås specen uten noe annet? |
+| Design critic | specen og koden | Arkitektur og risiko. Hva kan gå galt? |
+| Structural | specen | Struktur i dokumentet. |
+| Style | specen | Språk og stil. |
+| Inventive catalyst | specen og koden | Finnes det en motsetning vi løser med et kompromiss, når den kunne vært fjernet? |
+| Implementation readiness | planen | Pragmatisk tech lead. Kan noen bygge dette uten å ta designvalg selv? |
+| Codebase details | planen og koden | Stemmer planen med koden, og finnes det noe vi kan gjenbruke? |
 
-Vi bruker en enklere versjon enn EGM: to eller tre ståsteder, og maks tre runder.
-Et godt utgangspunkt er zoom-out, comprehension og implementation readiness.
+Implementation readiness og codebase details hører til planen, ikke specen.
+EGM kjører dem bare på implementasjonsplanen, og en spec skal ikke ha implementasjonssteg.
+Implementation readiness bruker du i [`PLAN.md`](plan.md).
+
+Vi bruker en enklere versjon enn EGM: to eller tre personas, og maks tre runder.
+Start med zoom-out, comprehension og design critic.
+Comprehension får bare `SPEC.md`, for den tester om specen kan forstås alene.
+
+Slik kan funnene se ut på [eksempelspecen for story 9](../examples/SPEC.eksempel.md):
+
+- **Zoom-out:** «Story 15 trenger samme oversikt over hva en person er med i. Lag den én gang.»
+- **Comprehension:** «Hva betyr *registrert i et spill*? Gjelder det arrangør og tilskuer også?»
+- **Design critic:** «Noen kan legges til i et spill mellom sjekken og slettingen. Hva skjer da?»
 
 ## Funn og runder
 
@@ -64,7 +79,7 @@ EGM har sine egne definisjoner i prosjektet.
 
 En runde går slik:
 
-1. Start én fersk subagent per ståsted.
+1. Start én fersk subagent per persona.
    Skriv hand-offen selv.
 2. Les funnene.
    Fiks hvert funn i specen, avvis det med en begrunnelse, eller svar på spørsmålet selv.
@@ -83,7 +98,7 @@ Reglene står i [hand-off til en subagent](../WORKSHOP.md#hand-off-til-en-subage
 For en goldfish kan hand-offen se slik ut:
 
 ```
-Du er en goldfish-reviewer med ståsted: <ståsted og hva du ser etter>.
+Du er en goldfish-reviewer med persona: <persona og hva du ser etter>.
 
 Les SPEC.md i rota og koden den peker til. Les ingenting annet om hvordan
 specen ble til.
@@ -103,10 +118,10 @@ En fork arver samtalen, og da er den ikke lenger en goldfish.
 Kopier denne prompten til hovedagenten:
 
 ```
-Start to eller tre ferske subagenter, ikke fork, én per ståsted:
-zoom-out, comprehension og implementation readiness.
-Bruk hand-offen fra workshop/spec-review.md, med ett ståsted per subagent.
-Hver skal lese SPEC.md i rota og koden den peker til.
+Start tre ferske subagenter, ikke fork, én per persona:
+zoom-out, comprehension og design critic.
+Bruk hand-offen fra workshop/spec-review.md, med én persona per subagent.
+Comprehension leser bare SPEC.md i rota. De andre leser også koden specen peker til.
 Samle funnene med alvorlighetsgrad. Ikke endre specen selv.
 ```
 
@@ -123,9 +138,9 @@ Samle funnene med alvorlighetsgrad. Ikke endre specen selv.
 **Utforsk**
 
 - Hvilket funn ville elephanten aldri funnet selv?
-- Kjør én runde der goldfish bare får specen, og én runde der den også får koden.
+- Kjør design critic én gang med bare specen, og én gang med koden.
   Hva er forskjellen?
-- Hvilket ståsted ga mest?
+- Hvilken persona ga mest?
   Hvilket ga minst?
 - La reviewerne kjøre på en mindre og raskere modell.
   Mister du funn?
@@ -133,8 +148,9 @@ Samle funnene med alvorlighetsgrad. Ikke endre specen selv.
   Start en ny sesjon etterpå, og kjør `/egm:egm-review SPEC.md` på samme spec.
   Sammenlign med dine egne subagenter.
   EGM trenger en sesjon som kan starte ferske subagenter.
-- EGM har flere skills: `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-review-loop`, `egm-resolve`, `egm-bootstrap` og `egm-drift-report`.
-  Les dem før du bruker dem.
+- EGM har flere skills: `egm-brainstorm`, `egm-draft`, `egm-review`, `egm-review-loop`, `egm-resolve`, `egm-bootstrap`, `egm-drift-report` og `egm-lite`.
+  `egm-lite` er EGMs egen lette versjon for små endringer og feilrettinger.
+  Les skillene før du bruker dem.
 
 **Ferdig tidlig**
 
@@ -150,4 +166,4 @@ Samle funnene med alvorlighetsgrad. Ikke endre specen selv.
 
 1. Hva fant goldfish som du ikke så selv?
 2. Hvilke funn avviste du, og hvorfor?
-3. Hvilket ståsted ga mest?
+3. Hvilken persona ga mest?

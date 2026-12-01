@@ -101,7 +101,7 @@ Hver modul ligger i en egen fil i [workshop/](workshop/).
 | [`SKILL.md`](workshop/skill.md) | Å gjøre gjentakelser om til noe gjenbrukbart |
 | [`/insights`](workshop/insights.md) | Å lese hvordan du jobber, og gjøre funn om til regler (gjelder Claude Code) |
 | [`hooks.json`](workshop/hooks.md) | Det som aldri skal skje: hooks, deny-regler og sandkasse (deny-øvelsen gjelder Claude Code) |
-| [`SUBAGENTS.md`](workshop/subagents.md) | Å delegere, og code review og PR-format før PR |
+| [`SUBAGENTS.md`](workshop/subagents.md) | Å delegere, code review før PR, og en skill som skriver PR-beskrivelsen |
 | [`SUMMARY.md`](workshop/summary.md) | Å bruke alt, og oppsummere |
 
 Agendaen din bestemmer hvilke moduler du tar, og i hvilken rekkefølge.
@@ -148,7 +148,7 @@ Kopier filene inn i worktreen, eller lim innholdet inn i hand-offen.
 
 Prinsippene er de samme.
 Bruker du noe annet enn Claude Code, må du gjøre en liten innsats selv.
-Celler merket `ikke verifisert` er ikke sjekket mot harnessens dokumentasjon.
+Tabellen er sjekket mot dokumentasjonen til hver harness 1. desember 2026.
 
 | Begrep | Claude Code | Codex CLI | GitHub Copilot | pi |
 |---|---|---|---|---|
@@ -156,10 +156,10 @@ Celler merket `ikke verifisert` er ikke sjekket mot harnessens dokumentasjon.
 | Planlegging | Plan mode, `Shift+Tab` | `/plan` | Plan-agent og plan mode | Extension |
 | Skills | `.claude/skills/` | `.agents/skills/` | `.github/skills/`, `.claude/skills/`, `.agents/skills/` | Skills |
 | Hooks | `.claude/settings.json` | `hooks.json` eller `config.toml` | `.github/hooks/*.json`; CLI leser også hooks i `.claude/settings.json` | TypeScript-extensions |
-| Subagenter | Naturlig språk eller `.claude/agents/` | `.codex/agents/` | `.github/agents/*.agent.md` | Extension eller flere prosesser |
-| Deny-regler | `permissions.deny` i `.claude/settings.json` | ikke verifisert | ikke verifisert | ikke verifisert |
-| MCP | `claude mcp`, `.mcp.json` | ikke verifisert | ikke verifisert | ikke verifisert |
-| Slash-kommandoer `/init`, `/context`, `/insights` | Alle tre finnes | ikke verifisert | ikke verifisert | ikke verifisert |
+| Subagenter | Naturlig språk eller `.claude/agents/` | `.codex/agents/` | Naturlig språk («bruk en subagent») eller `.github/agents/*.agent.md`; CLI også `/fleet` | Extension eller flere prosesser |
+| Deny-regler | `permissions.deny` i `.claude/settings.json` | `.rules`-filer med `forbidden` for kommandoer; `permissions.filesystem.deny_read` for filer, satt av admin | CLI: `--deny-tool`, for eksempel `shell(git push)`; ingen regel for å nekte lesing | Ingen innebygd; `--exclude-tools` eller en extension |
+| MCP | `claude mcp`, `.mcp.json` | `codex mcp`, `[mcp_servers]` i `.codex/config.toml` | CLI: `/mcp`, `~/.copilot/mcp-config.json` | `pi mcp add`, `.pi/mcp.json` |
+| Slash-kommandoer `/init`, `/context`, `/insights` | Alle tre finnes | `/init`; ikke `/context` eller `/insights` | CLI: `/init` og `/context`; `/chronicle` er nærmest `/insights` | Ingen av dem |
 | Worktrees | `git worktree add`, eller `claude --worktree` med `worktree.baseRef: "head"` | `codex --worktree` eller `/worktree` (detached HEAD, lag en branch før du merger), eller `git worktree` | `git worktree` | `git worktree` |
 
 ## Vokabular
@@ -172,6 +172,7 @@ Celler merket `ikke verifisert` er ikke sjekket mot harnessens dokumentasjon.
 | Plan | `PLAN.md`. Stegene agenten tar, på filnivå. Skrevet for den som implementerer, og kastes etter bruk. |
 | Spec review | Ferske subagenter leser specen og koden og finner hull, før noe bygges. |
 | Goldfish | Subagent uten samtalen. Den leser bare specen og koden, og har derfor ingen bias fra samtalen. |
+| Persona | Rollen en goldfish leser med, for eksempel zoom-out eller comprehension. Hver persona leter etter én type feil. |
 | Elephant | Økta med full kontekst. Den intervjuer deg og skriver specen. |
 | EGM | Elephant Goldfish Model. Mønsteret med elephant og goldfish, og skills med `egm-`-prefiks. |
 | superpowers | Skills fra obra/superpowers for hele flyten, blant annet `brainstorming`. |

@@ -55,7 +55,10 @@ Skriv hand-offen selv, se [hand-off til en subagent](../WORKSHOP.md#hand-off-til
 Ta med review-profilen og diffen den skal se på.
 
 Følg opp funnene.
-Lag så PR med formatet over, og åpne den som draft.
+Lag så PR-en med formatet over, og åpne den som draft.
+La en skill skrive beskrivelsen.
+Har du ikke laget en egen i [`SKILL.md`](skill.md), kopier [examples/skill-pr-beskrivelse.eksempel.md](../examples/skill-pr-beskrivelse.eksempel.md) til `.claude/skills/pr-beskrivelse/SKILL.md` og fjern kommentaren øverst.
+Andre harnesser har egne mapper for skills, se [andre harnesser](../WORKSHOP.md#andre-harnesser).
 
 **Utforsk**
 
@@ -69,15 +72,16 @@ Lag så PR med formatet over, og åpne den som draft.
 - Gjelder Claude Code: `/code-review` og `/security-review`.
   Sammenlign funnene med dine egne profiler.
 - Har du Copilot code review i GitHub: se hva den finner på PR-en etter at subagentene har reviewet.
-- Lag en skill for PR-formatet, og bruk den på neste PR.
-  Se [examples/skill-pr-beskrivelse.eksempel.md](../examples/skill-pr-beskrivelse.eksempel.md).
+- Hentet agenten skillen uten at du skrev `/pr-beskrivelse`?
+  Gjorde den ikke det, er det beskrivelsen i frontmatter som må bli bedre.
+- Tilpass skillen til PR-malen teamet ditt bruker.
 
 **Ferdig tidlig**
 
 - Gjør reviewen til en definert subagent eller en skill, og bruk den før hver PR.
 - Kjør en profil til, og se om den finner noe de andre ikke fant.
 
-**Ferdig når:** funnene er fulgt opp, draft-PR-en er oppe, og beskrivelsen har akseptkriteriene med bevis.
+**Ferdig når:** funnene er fulgt opp, draft-PR-en er laget med en skill, og beskrivelsen har akseptkriteriene med bevis.
 
 **Recap:**
 

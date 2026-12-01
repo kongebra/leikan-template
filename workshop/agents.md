@@ -15,6 +15,12 @@ Agenten lærer deg domenet, og fila vokser mens du lærer.
    Da viser `git diff` senere hva du har endret.
 2. Les hver linje og spør: trenger vi dette?
    Kutt det agenten finner selv, som mappestrukturen.
+   Kutt generelle råd som «skriv ren kode», og det som bare gjelder ett verktøy.
+   Behold, eller legg til:
+   - eksakte kommandoer for bygg og test, og hva de krever, for eksempel Docker eller Podman
+   - en sti til kode som viser mønsteret, for eksempel «nye kommandoer: følg `Persons/Commands/DeletePerson/`»
+   - grenser og feller agenten ellers må gjette, som hvor feil håndteres og hvordan migrasjoner lages
+   - regler som bare gjelder én oppgave, skrevet som «når du endrer X, ...»
 3. Velg en story fra [docs/backlog.md](../docs/backlog.md).
    Er det første gang med en kodeagent, velg en story merket *(liten)*.
    Den tar du med deg resten av workshopen.
@@ -28,19 +34,26 @@ Agenten lærer deg domenet, og fila vokser mens du lærer.
 
 - For hver linje: gjør agenten feil uten den?
   Hvis ikke, kutt den.
+- En studie fra ETH Zürich ([arXiv:2602.11988](https://arxiv.org/abs/2602.11988)) fant at en `AGENTS.md` skrevet av en LLM ga litt dårligere resultater og omtrent 20 % høyere kostnad.
+  En kort fil skrevet av et menneske ga litt bedre resultater.
+  Derfor kutter du hardt i det `/init` skriver.
+- Det CI, analyzere eller hooks kan håndheve, trenger ikke stå her.
+  Skriv heller hvilken sjekk agenten skal kjøre.
 - Hold fila under omtrent 100 linjer.
   Det er vårt eget mål.
   Anthropic anbefaler under 200.
 - Repoet har allerede en `AGENTS.md` i `src/frontend`, som lastes når agenten leser filer der.
   Det som står der, trenger ikke stå i rota.
 - Mye som bare gjelder én del av repoet, kan ligge i en egen `AGENTS.md` i den mappa.
-  Claude Code, opencode og Copilot CLI laster den når de leser filer der.
-  Codex og pi laster den bare hvis du starter agenten i mappa.
+  Claude Code, opencode og Copilot i VS Code laster den når de leser filer der.
+  Codex, Copilot CLI og pi laster den bare hvis du starter agenten i mappa.
 - Pek til detaljer i stedet for å lime dem inn, for eksempel «Detaljer om migrasjoner: docs/migrations.md».
   En `@`-import lastes alltid, en vanlig sti leses bare ved behov.
 
-Claude Code leser `AGENTS.md` direkte fra versjon 2.1.281, så lenge det ikke finnes noen `CLAUDE.md` eller `CLAUDE.local.md` i prosjektet.
+Claude Code leser `AGENTS.md` direkte fra versjon 2.1.277, så lenge det ikke finnes noen `CLAUDE.md` eller `CLAUDE.local.md` i prosjektet.
+Via Bedrock, Vertex, Foundry eller en gateway trenger du 2.1.281.
 Derfor gir du `/init`-fila nytt navn i stedet for å beholde den.
+Har du en `CLAUDE.local.md`, velg at begge leses under «Project instructions» i `/config`.
 Eldre versjoner trenger en `CLAUDE.md` med én linje: `@AGENTS.md`.
 
 Når konteksten er forgiftet, gjentar agenten feil du har rettet, følger noe du limte inn i stedet for kodebasen, eller glemmer krav fra tidlig i sesjonen.

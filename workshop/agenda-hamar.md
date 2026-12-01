@@ -13,6 +13,10 @@ Gjør dem hjemme, minst tre dager før workshopen.
 Står du fast, spør fasilitator.
 Har ikke oppsettet ditt virket, sitt sammen med sidemann.
 Sjekk «Feilsøking» i [README.md](../README.md#feilsøking) først.
+Står du fast på en oppgave, se de ferdige eksemplene i [examples/](../examples/).
+
+Agenten får ikke lese secrets i repoet.
+Blir den nektet å lese en fil, er det med vilje, se [`hooks.json`](hooks.md).
 
 Fasilitator tar ikke lange samtaler under oppgavene.
 Det du lurer på, noterer vi og tar etterpå.
@@ -60,11 +64,11 @@ Bruk «Utforsk» og «Ferdig tidlig» når du har tid.
 
 | # | Modul | Kortet | Ferdig når |
 |---|---|---|---|
-| 1 | [`AGENTS.md`](agents.md) | Kjør `/init`, kutt, gi fila navnet `AGENTS.md`, og velg en story. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet, og du kan forklare storyen din. |
+| 1 | [`AGENTS.md`](agents.md) | Kjør `/init`, kutt, gi fila navnet `AGENTS.md`, og velg en story. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet og under 100 linjer, og du kan forklare storyen din. |
 | 2 | [`SPEC.md`](spec.md) | La agenten intervjue deg om storyen, og skriv `SPEC.md`. | Hvert akseptkriterium kan svares ja eller nei, og specen har ingen implementasjonssteg. |
-| 3 | [Spec review](spec-review.md) | Kjør to eller tre goldfish-reviewere på `SPEC.md`, avgjør funnene, og stopp etter maks tre runder. | Alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
-| 4 | [`PLAN.md`](plan.md) | Skriv `PLAN.md` fra specen, og gi den til en subagent som implementerer. | Første slice bygger, og sjekken fra planen er kjørt. |
-| 5 | [Code review og PR](subagents.md) | Kjør review-subagenter på diffen, rett funnene, og åpne en draft-PR. | Funnene er fulgt opp, draft-PR-en er oppe, og beskrivelsen har akseptkriteriene med bevis. |
+| 3 | [Spec review](spec-review.md) | Kjør tre goldfish-reviewere på `SPEC.md`: zoom-out, comprehension og design critic. Avgjør funnene, og stopp etter maks tre runder. | Alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
+| 4 | [`PLAN.md`](plan.md) | Skriv `PLAN.md` fra specen, la en implementation readiness-goldfish lese den, og gi den til en subagent som implementerer. | En goldfish har lest `PLAN.md`, første slice bygger, og sjekken fra planen er kjørt. |
+| 5 | [Code review og PR](subagents.md) | Kjør review-subagenter på diffen, rett funnene, kopier skillen `pr-beskrivelse` fra `examples/`, og lag en draft-PR med den. | Funnene er fulgt opp, og draft-PR-en er laget med skillen og har kriteriene med bevis. |
 
 ### Spec og plan er to steg
 
@@ -77,9 +81,9 @@ Tabellen i [`SPEC.md`](spec.md#spec-og-plan-er-to-ting) viser forskjellen.
 ### PR-skillen
 
 [`SKILL.md`](skill.md) er ikke en egen modul i Hamar.
-Den er valgfri i kort 5.
-Har du tid, gjør du PR-formatet fra [Code review og PR](subagents.md#pr-formatet) til en skill, og bruker den når du lager PR-en.
-Les «Utforsk» i [`SKILL.md`](skill.md) for hva som gjør en skill god.
+I kort 5 kopierer du i stedet en ferdig skill, [examples/skill-pr-beskrivelse.eksempel.md](../examples/skill-pr-beskrivelse.eksempel.md), og lar den skrive PR-beskrivelsen.
+Da ser du en skill i bruk, og det tar bare et par minutter.
+Har du tid, tilpass den, og les «Utforsk» i [`SKILL.md`](skill.md) for hva som gjør en skill god.
 
 ## Dagen
 
@@ -94,7 +98,7 @@ Les «Utforsk» i [`SKILL.md`](skill.md) for hva som gjør en skill god.
 5. **`PLAN.md` og implementering.**
    Teori om parallelle slices, og kort 4.
 6. **Code review og PR.**
-   Teori om review-profiler og PR-format, og kort 5.
+   Teori om review-profiler, PR-format og skills, og kort 5.
 7. **Landskapet og tips.**
    Se under.
 8. **En setning fra hver.**

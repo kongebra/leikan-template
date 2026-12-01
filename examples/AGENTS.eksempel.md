@@ -8,7 +8,7 @@ Les den før du endrer poeng, scoreboard eller historikk.
 
 - Kjør hele stacken: `dotnet run --project src/TronderLeikan.AppHost`
 - Kjør alle .NET-tester: `dotnet test`
-  `TronderLeikan.Api.Tests` og `TronderLeikan.Infrastructure.Tests` bruker Testcontainers og krever at Docker kjører.
+  `TronderLeikan.Api.Tests` og `TronderLeikan.Infrastructure.Tests` bruker Testcontainers og krever at Docker eller Podman kjører.
 - Frontend, fra `src/frontend`: `npm run lint` og `npm run build`
 
 ## Arkitektur
