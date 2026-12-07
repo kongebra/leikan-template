@@ -16,7 +16,7 @@ Les den før du endrer poeng, scoreboard eller historikk.
 - Clean Architecture: `Domain` <- `Application` <- `Infrastructure` og `API`.
   `Domain` refererer ingen andre prosjekter.
 - Én mappe per use case i `Application`, for eksempel `Persons/Commands/DeletePerson/`.
-  Kommando, handler og validator ligger sammen.
+  Kommando og handler ligger sammen, og en validator der input må sjekkes, som i `Persons/Commands/CreatePerson/`.
 - Handlere returnerer `Result`.
   Feil er definert i `Application/Common/Errors/`, ikke som exceptions.
 - Kontrollere i `API/Controllers` sender kommandoer og spørringer via `ISender`, og har ingen logikk.
