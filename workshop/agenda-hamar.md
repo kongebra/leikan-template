@@ -3,7 +3,7 @@
 Dette er agendaen for endagsworkshopen om spec-drevet agentisk utvikling.
 Ha den oppe på egen maskin, så jobber du i eget tempo.
 Fasilitator roper opp til teori og recap.
-Klokkeslett får du på stedet.
+Dagen går fra 09:00 til 15:00.
 
 Forberedelsene står i [WORKSHOP.md](../WORKSHOP.md#forberedelser).
 Gjør dem hjemme, minst tre dager før workshopen.
@@ -21,27 +21,24 @@ Blir den nektet å lese en fil, er det med vilje, se [`hooks.json`](hooks.md).
 Fasilitator tar ikke lange samtaler under oppgavene.
 Det du lurer på, noterer vi og tar etterpå.
 
-## Lengde: 4 eller 6 timer
+## Tidsplan
 
-Dagen går i 4 eller 6 timer.
-Teorien er den samme i begge versjonene.
-Det er den praktiske tiden som er forskjellig.
+Hver modul har kort teori, en oppgave og en recap.
 
-**4 timer: to praksisrunder**
+| Tid | Hva |
+|---|---|
+| 09:00 | Velkommen og flyten fra ende til ende |
+| 09:15 | Modul 1: `AGENTS.md` |
+| 10:05 | Modul 2: `SPEC.md` |
+| 11:05 | Pause |
+| 11:15 | Modul 3: Spec review |
+| 12:15 | Lunsj |
+| 13:00 | Modul 4: `PLAN.md` og implementering |
+| 14:00 | Modul 5: Code review og PR |
+| 14:45 | Landskapet, tips og en setning fra hver |
+| 15:00 | Slutt |
 
-Du gjør de samme oppgavekortene som i 6-timersversjonen, rett etter hverandre.
-
-- **Runde A:** `AGENTS.md`, `SPEC.md` og spec review.
-- **Runde B:** plan, implementering, code review og PR.
-
-Teorien for runde A kommer først, så en samlet praksisrunde med en recap.
-Teorien for runde B kommer etter pausen, så en samlet praksisrunde med en recap.
-
-**6 timer: praksis etter hver modul**
-
-Hver modul har teori, en kort praksisrunde og en recap.
-Oppgavekortene er de samme.
-Du får bedre tid til å utforske og til å bli ferdig.
+Ta en pause når du trenger det under oppgavene.
 
 ## Den røde tråden
 
@@ -64,7 +61,7 @@ Bruk «Utforsk» og «Ferdig tidlig» når du har tid.
 
 | # | Modul | Kortet | Ferdig når |
 |---|---|---|---|
-| 1 | [`AGENTS.md`](agents.md) | Kjør `/init`, kutt, gi fila navnet `AGENTS.md`, og velg en story. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet og under 100 linjer, og du kan forklare storyen din. |
+| 1 | [`AGENTS.md`](agents.md) | Kjør `/init`, kutt, gi fila navnet `AGENTS.md`, og velg en story. Er det første gang med en kodeagent, velg en story merket *(liten)*. | `AGENTS.md` er committet og under 200 linjer, og du kan forklare storyen din. |
 | 2 | [`SPEC.md`](spec.md) | La agenten intervjue deg om storyen, og skriv `SPEC.md`. | Hvert akseptkriterium kan svares ja eller nei, og specen har ingen implementasjonssteg. |
 | 3 | [Spec review](spec-review.md) | Kjør tre goldfish-reviewere på `SPEC.md`: zoom-out, comprehension og design critic. Avgjør funnene, og stopp etter maks tre runder. | Alle Blocker og Major er rettet eller avvist med begrunnelse, og du har godkjent specen. |
 | 4 | [`PLAN.md`](plan.md) | Skriv `PLAN.md` fra specen, la en implementation readiness-goldfish lese den, og gi den til en subagent som implementerer. | En goldfish har lest `PLAN.md`, første slice bygger, og sjekken fra planen er kjørt. |
@@ -102,9 +99,6 @@ Har du tid, tilpass den, og les «Utforsk» i [`SKILL.md`](skill.md) for hva som
 7. **Landskapet og tips.**
    Se under.
 8. **En setning fra hver.**
-
-I 4-timersversjonen samler du kort 1 til 3 i runde A, og kort 4 og 5 i runde B.
-I 6-timersversjonen går du gjennom hver modul for seg.
 
 ## Landskapet
 

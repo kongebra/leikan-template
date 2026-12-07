@@ -34,14 +34,15 @@ Agenten lærer deg domenet, og fila vokser mens du lærer.
 
 - For hver linje: gjør agenten feil uten den?
   Hvis ikke, kutt den.
-- En studie fra ETH Zürich ([arXiv:2602.11988](https://arxiv.org/abs/2602.11988)) fant at en `AGENTS.md` skrevet av en LLM ga litt dårligere resultater og omtrent 20 % høyere kostnad.
-  En kort fil skrevet av et menneske ga litt bedre resultater.
-  Derfor kutter du hardt i det `/init` skriver.
+- Lengden i seg selv koster lite.
+  Det som koster, er linjer som sender agenten feil vei eller får den til å gjøre ekstra arbeid.
+  En studie fra ETH Zürich ([arXiv:2602.11988](https://arxiv.org/abs/2602.11988)) fant at oversikter over repoet ikke hjalp agenten.
+  Konvensjoner den ikke finner selv, gjorde det.
 - Det CI, analyzere eller hooks kan håndheve, trenger ikke stå her.
   Skriv heller hvilken sjekk agenten skal kjøre.
-- Hold fila under omtrent 100 linjer.
-  Det er vårt eget mål.
-  Anthropic anbefaler under 200.
+- Anthropic anbefaler under 200 linjer.
+  Utfordringen i dag er under 100, så du må velge hva som er viktigst.
+  Ingen studie har målt hvor mange linjer som er best, men store prosjekter som uv og claude-code klarer seg med 40-50.
 - Repoet har allerede en `AGENTS.md` i `src/frontend`, som lastes når agenten leser filer der.
   Det som står der, trenger ikke stå i rota.
 - Mye som bare gjelder én del av repoet, kan ligge i en egen `AGENTS.md` i den mappa.
@@ -77,7 +78,7 @@ Du trenger dem i [`SKILL.md`](skill.md).
 - Se hva auto memory har skrevet om deg (gjelder Claude Code).
 - Jobber du i store repoer: les [Claude Code i store kodebaser](https://code.claude.com/docs/en/large-codebases).
 
-**Ferdig når:** `AGENTS.md` er committet, under omtrent 100 linjer, og du kan forklare storyen din.
+**Ferdig når:** `AGENTS.md` er committet, under 200 linjer, og du kan forklare storyen din.
 
 **Recap:**
 

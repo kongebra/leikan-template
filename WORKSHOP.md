@@ -19,11 +19,11 @@ Ferdige eksempler på filene du lager, ligger i [examples/](examples/README.md).
 | Agenda | Hva |
 |---|---|
 | [Toscana](workshop/agenda-toscana.md) | To dager, alle modulene |
-| [Hamar](workshop/agenda-hamar.md) | En dag, 4 eller 6 timer, flyten fra `AGENTS.md` til PR |
+| [Hamar](workshop/agenda-hamar.md) | En dag, 09-15, flyten fra `AGENTS.md` til PR |
 
 Ha agendaen oppe på egen maskin, så jobber du i eget tempo.
 Fasilitator roper opp til teori og recap.
-Klokkeslett får du på stedet.
+Klokkeslett står i agendaen.
 
 ## Forberedelser
 
