@@ -105,4 +105,48 @@ public class PersonsApiTests(TronderLeikanApiFactory factory)
             .ToList();
         ids.Should().Contain(newId);
     }
+
+    // Gyldig PNG på 1x1 piksel, nok til at bildebehandleren lager en WebP
+    private static readonly byte[] TinyPng = Convert.FromBase64String(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==");
+
+    [Fact]
+    public async Task GET_image_returnerer_bildet_som_webp()
+    {
+        var id = await (await _client.PostAsJsonAsync("/api/v1/persons",
+            new { firstName = "Bilde", lastName = "Person" })).Content.ReadFromJsonAsync<Guid>();
+        using var form = new MultipartFormDataContent { { new ByteArrayContent(TinyPng), "image", "bilde.png" } };
+        (await _client.PutAsync($"/api/v1/persons/{id}/image", form)).StatusCode.Should().Be(HttpStatusCode.NoContent);
+
+        var response = await _client.GetAsync($"/api/v1/persons/{id}/image");
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        response.Content.Headers.ContentType!.MediaType.Should().Be("image/webp");
+        response.Headers.CacheControl!.NoCache.Should().BeTrue();
+        var bytes = await response.Content.ReadAsByteArrayAsync();
+        System.Text.Encoding.ASCII.GetString(bytes, 8, 4).Should().Be("WEBP");
+    }
+
+    [Fact]
+    public async Task GET_image_uten_bilde_returnerer_404()
+    {
+        var id = await (await _client.PostAsJsonAsync("/api/v1/persons",
+            new { firstName = "Uten", lastName = "Bilde" })).Content.ReadFromJsonAsync<Guid>();
+
+        var response = await _client.GetAsync($"/api/v1/persons/{id}/image");
+
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+        body.GetProperty("title").GetString().Should().Be("Person.ImageNotFound");
+    }
+
+    [Fact]
+    public async Task GET_image_for_person_som_ikke_finnes_returnerer_404()
+    {
+        var response = await _client.GetAsync($"/api/v1/persons/{Guid.NewGuid()}/image");
+
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        var body = await response.Content.ReadFromJsonAsync<JsonElement>();
+        body.GetProperty("title").GetString().Should().Be("Person.NotFound");
+    }
 }

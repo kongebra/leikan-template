@@ -7,6 +7,7 @@ using TronderLeikan.Application.Persons.Commands.DeletePersonImage;
 using TronderLeikan.Application.Persons.Commands.UpdatePerson;
 using TronderLeikan.Application.Persons.Commands.UploadPersonImage;
 using TronderLeikan.Application.Persons.Queries.GetPersonById;
+using TronderLeikan.Application.Persons.Queries.GetPersonImage;
 using TronderLeikan.Application.Persons.Queries.GetPersons;
 using TronderLeikan.Application.Persons.Responses;
 
@@ -39,6 +40,18 @@ public sealed class PersonsController(ISender sender) : ApiControllerBase
     [HttpDelete("{id:guid}")]
     public async Task<ActionResult> Delete(Guid id, CancellationToken ct) =>
         (await sender.Send(new DeletePersonCommand(id), ct)).Match<ActionResult>(() => NoContent(), Problem);
+
+    // no-cache gjør at et nytt bilde vises med en gang, selv om adressen er den samme
+    [HttpGet("{id:guid}/image")]
+    public async Task<ActionResult> GetImage(Guid id, CancellationToken ct)
+    {
+        var result = await sender.Query(new GetPersonImageQuery(id), ct);
+        return result.Match<ActionResult>(image =>
+        {
+            Response.Headers.CacheControl = "no-cache";
+            return File(image.Data, image.ContentType);
+        }, Problem);
+    }
 
     // Laster opp profilbilde for en person
     [HttpPut("{id:guid}/image")]
