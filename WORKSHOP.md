@@ -30,6 +30,14 @@ Klokkeslett står i agendaen.
 Gjør dette hjemme, minst tre dager før workshopen.
 Vi bruker ikke workshoptid på oppstartsfeil.
 
+Velg ett av to repoer med samme domene og workshop:
+
+- `kongebra/leikan-template` (dette repoet): .NET 10, Aspire og Next.js. Krever .NET 10 SDK, Docker eller Podman, Aspire CLI og Node.js.
+- [`kongebra/leikan-template-node`](https://github.com/kongebra/leikan-template-node): ren Node.js med Turborepo og SQLite. Krever bare Node.js.
+
+Stegene under gjelder dette repoet.
+Node-repoet har egne steg i sin `WORKSHOP.md`.
+
 **Påkrevd**
 
 1. Lag ditt eget repo fra templaten: åpne `github.com/kongebra/leikan-template` og klikk «Use this template».

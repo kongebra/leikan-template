@@ -1,6 +1,8 @@
 # Trønder Leikan
 
 > **Workshop-deltaker?** Start med [WORKSHOP.md](WORKSHOP.md).
+>
+> **Bare Node.js?** [leikan-template-node](https://github.com/kongebra/leikan-template-node) har samme domene og workshop i ren Node.js, uten .NET, Aspire og Docker.
 
 Intern plattform for turneringsstyring og poengberegning.
 Domenet er beskrevet i [docs/TRONDER_LEIKAN.md](docs/TRONDER_LEIKAN.md).
