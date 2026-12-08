@@ -1,74 +1,71 @@
 # Plan: Tenk deg om før du sletter
 
-Spec: `SPEC.md` (eksemplet ligger i `examples/SPEC.eksempel.md`).
+**Mål:** en person som er registrert i et spill kan ikke slettes, og før sletting ser du hva personen er med i.
+
+**Spec:** `SPEC.md` (eksemplet ligger i `examples/SPEC.eksempel.md`).
 Planen er for agenten som implementerer, og kastes når jobben er gjort.
 
-## Kontrakt mellom slicene
+**Endepunktene planen bygger:**
 
-Begge slicene bygger mot denne kontrakten.
-Ingen av dem endrer den uten å stoppe og spørre.
+- `GET /api/v1/persons/{id}/deletion-impact` gir `200` med `gameCount` og `tournaments` (`tournamentId`, `name`, `points`), og `404` hvis personen ikke finnes.
+- `DELETE /api/v1/persons/{id}` gir `204` når personen ikke er i noe spill, `409` med `title: "Person.HasHistory"` når personen er i minst ett spill, og `404` som i dag.
 
-`GET /api/v1/persons/{id}/deletion-impact`
+## Steg 1: Blokker sletting med historikk
 
-- `200` med:
+**Filer:** `src/TronderLeikan.Application/Persons/Commands/DeletePerson/`, `src/TronderLeikan.Application/Common/Errors/PersonErrors.cs`, `tests/TronderLeikan.Application.Tests/Persons/PersonCommandHandlerTests.cs`
 
-  ```json
-  {
-    "gameCount": 4,
-    "tournaments": [
-      { "tournamentId": "…", "name": "Fredagspils 2026", "points": 11 }
-    ]
-  }
-  ```
+- [ ] Skriv en test i `PersonCommandHandlerTests` for at `DeletePerson` gir `PersonErrors.HasHistory` når personen er deltaker i et spill.
+  Lag tilsvarende tester for arrangør, tilskuer og plassering.
+- [ ] Kjør `dotnet test --filter PersonCommandHandlerTests`.
+  Forventet: de nye testene feiler.
+- [ ] Legg til `PersonErrors.HasHistory` som `Error.Conflict`, og sjekk alle seks listene på `Game` i `DeletePersonCommandHandler`.
+  Listene er private felt (`_participants` og de andre), lagret som `uuid[]`.
+  Spør mot dem med `EF.Property<List<Guid>>(g, "_participants")`, for `g.Participants.Contains(id)` kan ikke EF oversette.
+- [ ] Kjør samme kommando.
+  Forventet: grønn.
+  Testene kjører mot InMemory, så Postgres-oversettelsen bevises først av API-testene i steg 3.
 
-- `404` hvis personen ikke finnes.
+## Steg 2: Vis hva personen er med i
 
-`DELETE /api/v1/persons/{id}`
+**Filer:** `src/TronderLeikan.Application/Persons/Queries/GetPersonDeletionImpact/`, `tests/TronderLeikan.Application.Tests/Persons/PersonQueryHandlerTests.cs`
 
-- `204` når personen ikke er registrert i noe spill.
-- `409` med `title: "Person.HasHistory"` når personen er registrert i minst ett spill.
-- `404` som i dag.
+- [ ] Skriv en test i `PersonQueryHandlerTests` for `GetPersonDeletionImpact` med to turneringer.
+  Sjekk antall spill og poeng per turnering.
+- [ ] Kjør `dotnet test --filter PersonQueryHandlerTests`.
+  Forventet: testen feiler.
+- [ ] Lag query, handler og response.
+  Regn poeng med `PointCalculator` i `src/TronderLeikan.Domain/Tournaments/`, så poengreglene bare finnes ett sted.
+  Handleren kaller ikke `GetScoreboardQuery`, for ingen handler bruker `ISender`.
+- [ ] Kjør samme kommando.
+  Forventet: grønn.
 
-## Slice A: API
+## Steg 3: Endepunktet
 
-**Eier:** `src/TronderLeikan.Application/Persons/`, `src/TronderLeikan.Application/Common/Errors/PersonErrors.cs`, `src/TronderLeikan.API/Controllers/PersonsController.cs`, `tests/TronderLeikan.Application.Tests/Persons/`, `tests/TronderLeikan.Api.Tests/Persons/`.
+**Filer:** `src/TronderLeikan.API/Controllers/PersonsController.cs`, `tests/TronderLeikan.Api.Tests/Persons/PersonsApiTests.cs`
 
-**Rører ikke:** `src/frontend/`, `Domain`, migrasjoner.
-Endringen trenger ingen databaseendring.
+- [ ] Skriv API-tester i `PersonsApiTests` for `409` ved sletting og for `deletion-impact`.
+- [ ] Legg til `deletion-impact` i `PersonsController`.
+- [ ] Kjør `dotnet test`.
+  Forventet: grønn.
+- [ ] Start AppHost, og kall API-et med `curl`.
+  Forventet: `409` for en person fra demodataene, og `204` for en ny person.
 
-1. Skriv en test i `PersonCommandHandlerTests` for at `DeletePerson` gir `PersonErrors.HasHistory` når personen står i et spill som deltaker.
-   Lag tilsvarende tester for arrangør, tilskuer og plassering.
-   Se testene feile.
-2. Legg til `PersonErrors.HasHistory` som `Error.Conflict`, og sjekk alle seks listene på `Game` i `DeletePersonCommandHandler`.
-   Testene i steg 1 skal bli grønne.
-3. Skriv en test i `PersonQueryHandlerTests` for den nye spørringen `GetPersonDeletionImpact`.
-   Bruk to turneringer, og sjekk antall spill og poeng per turnering.
-   Se testen feile.
-4. Lag `Persons/Queries/GetPersonDeletionImpact/` med query, handler og response.
-   Hent spillene og poengreglene til hver turnering personen er med i, og regn poeng med `PointCalculator`, så poengreglene bare finnes ett sted.
-   Handleren kaller ikke `GetScoreboardQuery`, for ingen handler bruker `ISender`.
-5. Legg til endepunktet i `PersonsController`.
-6. Skriv API-tester i `PersonsApiTests` for `409` og for `deletion-impact`.
+## Steg 4: Bekreftelse i frontend
 
-**Sjekk:** `dotnet test` er grønn.
-`curl` mot kjørende API gir `409` for en person fra demodataene, og `204` for en ny person.
+**Filer:** `src/frontend/src/app/(admin)/admin/persons/`
 
-## Slice B: frontend
+- [ ] Legg til en server action som henter `deletion-impact`.
+- [ ] Bytt den direkte slettingen med en bekreftelsesdialog som viser antall spill og poeng per turnering.
+  Bruk `<dialog>` med `showModal()`, så fokus og `Escape` virker uten eget bibliotek.
+- [ ] Vis meldingen fra API-et når slettingen gir `409`, og la listen stå uendret.
+- [ ] Kjør `npm run lint` og `npm run build` i `src/frontend`.
+  Forventet: grønn.
+- [ ] Bevis i nettleseren med Playwright: avbryt med `Escape`, slett en ny person, og bli nektet for en person med spill.
 
-**Eier:** `src/frontend/src/app/(admin)/admin/persons/`.
+## Kanter ingen test dekker ennå
 
-**Rører ikke:** alt under `src/TronderLeikan.*` og `tests/`.
+Hver linje får en test i steget som eier koden.
 
-1. Legg til en server action som henter `deletion-impact`.
-2. Bytt den direkte slettingen med en bekreftelsesdialog.
-   Dialogen viser antall spill og poeng per turnering.
-   Bruk `<dialog>` med `showModal()`, så fokus og `Escape` virker uten eget bibliotek.
-3. Vis meldingen fra API-et når slettingen gir `409`, og la listen stå uendret.
-
-**Sjekk:** `npm run lint` og `npm run build` i `src/frontend` er grønne.
-Bevis i nettleseren med Playwright: avbryt med `Escape`, slett en ny person, og bli nektet for en person med spill.
-
-## Rekkefølge
-
-Slice A og B har ingen felles filer og kan kjøre samtidig.
-Slice B kan ikke bevises mot kjørende system før slice A er ferdig.
+- Personen legges til i et spill mellom sjekken og slettingen (steg 1).
+- Personen har simracing-resultater i et spill som ikke er ferdig, og står derfor ikke i noen av plasseringslistene på `Game` ennå (steg 1 og 2).
+- Et spill som ikke er ferdig, gir ingen poeng (steg 2).
