@@ -233,5 +233,5 @@ node_modules/
 
 # Sesjonsstillas fra spec-drevet flyt. Kontrakten ligger i work itemet og PR-en.
 # Forankret til rota, så workshop/spec.md og workshop/plan.md ikke treffes (git ignorerer store/små bokstaver på macOS og Windows)
-/SPEC.md
-/PLAN.md
+/SPEC*.md
+/PLAN*.md
