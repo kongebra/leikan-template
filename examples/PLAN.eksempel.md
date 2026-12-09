@@ -10,6 +10,15 @@ Planen er for agenten som implementerer, og kastes når jobben er gjort.
 - `GET /api/v1/persons/{id}/deletion-impact` gir `200` med `gameCount` og `tournaments` (`tournamentId`, `name`, `points`), og `404` hvis personen ikke finnes.
 - `DELETE /api/v1/persons/{id}` gir `204` når personen ikke er i noe spill, `409` med `title: "Person.HasHistory"` når personen er i minst ett spill, og `404` som i dag.
 
+## Felles regler
+
+Implementeren får bare planen, så reglene som gjelder alle steg står her.
+
+- Branch `story-9`. Commit etter hvert steg.
+- Rask sjekk: `dotnet test --filter <Testklasse>`. Før PR: `dotnet test` (API-testene krever Docker eller Podman).
+- Handlere returnerer `Result`, ikke exceptions.
+- Ikke endre en test for å få den grønn, og ikke endre en migrasjon som er committet.
+
 ## Steg 1: Blokker sletting med historikk
 
 **Filer:** `src/TronderLeikan.Application/Persons/Commands/DeletePerson/`, `src/TronderLeikan.Application/Common/Errors/PersonErrors.cs`, `tests/TronderLeikan.Application.Tests/Persons/PersonCommandHandlerTests.cs`
@@ -24,6 +33,7 @@ Planen er for agenten som implementerer, og kastes når jobben er gjort.
 - [ ] Kjør samme kommando.
   Forventet: grønn.
   Testene kjører mot InMemory, så Postgres-oversettelsen bevises først av API-testene i steg 3.
+- [ ] **Stoppunkt:** vis diffen og testresultatet, og vent på godkjenning før steg 2.
 
 ## Steg 2: Vis hva personen er med i
 
